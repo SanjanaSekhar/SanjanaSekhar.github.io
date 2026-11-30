@@ -85,6 +85,22 @@ li.has-menu:hover > .n-menu, li.has-menu:focus-within > .n-menu { display: block
 
 .n-body .katex { font-size: 1.05em; }
 
+/* research projects: clickable image card on the left, write-up on the right */
+.n-project { display: flex; gap: 32px; align-items: flex-start; margin: 22px 6px 36px; }
+.notion .n-card { flex: 0 0 40%; position: relative; display: block; aspect-ratio: 5 / 4; overflow: hidden; border: 0; border-radius: 4px; background: #2c2c2b; color: #fff; text-decoration: none; }
+.notion .n-card:hover { border: 0; }
+.n-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+.n-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0) 75%); }
+.n-card-title { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; font-weight: 600; font-size: 19px; line-height: 25px; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+.n-card:hover img { transform: scale(1.04); }
+.n-card:hover .n-card-title { text-decoration: underline; text-underline-offset: 3px; }
+.n-card:focus-visible { outline: 3px solid #c14c8a; outline-offset: 3px; }
+.n-project-body { flex: 1 1 0; min-width: 0; }
+.n-project-body .n-h2 { margin-top: 0; }
+.n-readmore { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .n-card img { transition: none; } .n-card:hover img { transform: none; } }
+@media (max-width: 700px) { .n-project { flex-direction: column; gap: 16px; } .notion .n-card { flex: none; width: 100%; } }
+
 /* contact form */
 .n-contact { margin-top: 8px; }
 .n-contact form { max-width: 560px; padding: 0 6px; }

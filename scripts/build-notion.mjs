@@ -277,10 +277,75 @@ write('index', await home.renderList(section('Introduction', 'Education', 'Award
 meta.push({ ...home.meta });
 
 home.setColFilter(() => true);
-write('research', await home.renderList(section('Research Projects', 'Publications', 'Conferences/Workshops')));
+
+// ----- text fixes requested by Sanjana -----
+const JHEP_URL = 'https://doi.org/10.1007/JHEP12(2025)052';
+const setTitle = (id, title) => { val(home.blocks[id]).properties.title = title; };
+// Project write-up: link the published paper directly instead of "accepted by".
+setTitle('849389af-59ce-4001-9a43-614ea861fdcf', [
+  ['Paper published in the Journal of High Energy Physics ('],
+  ['JHEP 12 (2025) 052', [['a', JHEP_URL]]],
+  ['), and '],
+  ['on arXiv:2503.20023', [['a', 'https://arxiv.org/abs/2503.20023']]],
+]);
+// Publications list: replace "Acc. by JHEP" with the JHEP reference, linked.
+{
+  const b = val(home.blocks['1dc56cc7-ef32-8004-9402-e229254e0aa5']);
+  const t = b.properties.title;
+  const i = t.findIndex((s) => /Acc\. by JHEP/.test(s[0]));
+  if (i === -1) throw new Error('Publications bullet changed; update the patch');
+  t.splice(i, 1, ['JHEP 12 (2025) 052', [['a', JHEP_URL], ['b'], ['h', 'red']]], [', ', [['b']]]);
+}
+
+// ----- Research tab: one clickable card per project, write-up on the right -----
+const stripReadMore = (id) => {
+  const t = val(home.blocks[id]).properties?.title;
+  if (!t) return;
+  for (const seg of t) seg[0] = seg[0].replace(/\s*Read more about this project here:\s*/, ' ');
+  const last = t[t.length - 1];
+  last[0] = last[0].replace(/\s+$/, '');
+};
+const projIds = section('Research Projects');
+const groups = [];
+{
+  let g = null;
+  for (const id of projIds.slice(1)) {
+    const v = val(home.blocks[id]);
+    if (v.type === 'sub_header') { g = { head: id, rest: [], page: null }; groups.push(g); continue; }
+    if (!g) continue;
+    if (v.type === 'page') { g.page = v; continue; }
+    if (v.type === 'text' && !home.grab(v)) continue; // drop empty spacer lines
+    if (v.type === 'text') stripReadMore(id);
+    g.rest.push(id);
+  }
+}
+let researchHtml = await home.renderBlock(projIds[0]);
+for (const g of groups) {
+  const slug = g.page && PAGES[g.page.id];
+  if (!slug) { researchHtml += (await home.renderList([g.head])) + (await home.renderList(g.rest)); continue; }
+  const m = ctx[slug].meta;
+  const href = urlFor(slug);
+  const card = `<a class="n-card" href="${href}"><img src="${m.cover}" alt="" loading="lazy" decoding="async" style="object-position:50% ${m.coverY}%" /><span class="n-card-title">${esc(m.title)}</span></a>`;
+  const body = (await home.renderList([g.head])) + (await home.renderList(g.rest)) + `<p class="n-text n-readmore"><a href="${href}">Read more about this project</a></p>`;
+  researchHtml += `<div class="n-project">${card}<div class="n-project-body">${body}</div></div>`;
+}
+// A plain link to the Publications page, so it is reachable without the hover dropdown (e.g. on phones).
+researchHtml += `<p class="n-text" style="margin-top:28px"><a href="/publications/">Publications, Conferences and Workshops &rarr;</a></p>`;
+write('research', researchHtml);
 meta.push({
   slug: 'research', id: 'composed', title: 'Research', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,
-  description: 'Physics research at the CMS experiment at CERN: a leptoquark search, neural networks for particle positions, and anomaly detection, with publications, conferences and workshops.',
+  description: 'Physics research at the CMS experiment at CERN: a leptoquark search, neural networks for particle positions, and anomaly detection.',
+});
+
+// ----- Publications, conferences and workshops: its own page under Research -----
+const pubIds = sections['Publications'];
+const confIds = sections['Conferences/Workshops'];
+const inspireNote = `<p class="n-text">A full list of publications can be found at INSPIRE HEP (<a href="https://inspirehep.net/authors/2090104" rel="noopener">https://inspirehep.net/authors/2090104</a>).</p>`;
+write('publications',
+  (await home.renderList([pubIds[0]])) + inspireNote + (await home.renderList(pubIds.slice(1))) + (await home.renderList(confIds)));
+meta.push({
+  slug: 'publications', id: 'composed', parent: 'research', title: 'Publications, Conferences and Workshops', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,
+  description: 'Publications by Sanjana Sekhar in JHEP and Physical Review D, with the conferences, schools and workshops attended.',
 });
 
 write('leadership-and-teaching', await home.renderList(dropHeader(section('Positions of Responsibility'))));
@@ -319,7 +384,7 @@ meta.push({
   description: 'Get in touch with Sanjana Sekhar by email, GitHub, LinkedIn or the contact form.',
 });
 
-const order = ['index', 'professional-experience', 'research', 'leadership-and-teaching', 'leisure', 'get-in-touch', 'leptoquarks', 'pixel-cnn', 'anomaly-detection', 'cms-roles', 'teaching'];
+const order = ['index', 'professional-experience', 'research', 'publications', 'leadership-and-teaching', 'leisure', 'get-in-touch', 'leptoquarks', 'pixel-cnn', 'anomaly-detection', 'cms-roles', 'teaching'];
 meta.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 fs.mkdirSync(path.join(root, 'src/data'), { recursive: true });
 fs.writeFileSync(path.join(root, 'src/data/notion-pages.json'), JSON.stringify(meta, null, 2));

@@ -25,7 +25,17 @@
     "icon": null,
     "cover": "/images/index/cover-8fccbe69daec4879824102f090826675-PXL_20220520_190011975.jpg",
     "coverY": 32.96,
-    "description": "Physics research at the CMS experiment at CERN: a leptoquark search, neural networks for particle positions, and anomaly detection, with publications, conferences and workshops."
+    "description": "Physics research at the CMS experiment at CERN: a leptoquark search, neural networks for particle positions, and anomaly detection."
+  },
+  {
+    "slug": "publications",
+    "id": "composed",
+    "parent": "research",
+    "title": "Publications, Conferences and Workshops",
+    "icon": null,
+    "cover": "/images/index/cover-8fccbe69daec4879824102f090826675-PXL_20220520_190011975.jpg",
+    "coverY": 32.96,
+    "description": "Publications by Sanjana Sekhar in JHEP and Physical Review D, with the conferences, schools and workshops attended."
   },
   {
     "slug": "leadership-and-teaching",
