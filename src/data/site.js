@@ -11,6 +11,9 @@ export const site = {
   resume: 'https://drive.google.com/file/d/1k3b_SABkSz1_ETRDHSp1YBTUIjxAC9Qd/view?usp=sharing',
   instagramArt: 'https://www.instagram.com/art_experiments_/',
   instagramPhoto: 'https://www.instagram.com/photoganj/',
+  // Contact form: paste the Web3Forms access key here (get one free at web3forms.com).
+  // The form stays hidden while this is empty. The key is meant to be public.
+  web3formsKey: 'a0f37742-4a71-4d6c-a36e-8c1479af39e0',
   // Set once Sanjana confirms the company site URL.
   diracWebsite: '',
 };

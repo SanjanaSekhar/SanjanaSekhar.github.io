@@ -1,9 +1,12 @@
 ---
 import NotionPage from '../layouts/NotionPage.astro';
+import ContactForm from '../components/ContactForm.astro';
 import pages from '../data/notion-pages.json';
 import html from '../content/notion/index.html?raw';
 
 const page = pages.find((p) => p.slug === 'index');
 ---
 
-<NotionPage page={page} html={html} />
+<NotionPage page={page} html={html}>
+  <ContactForm />
+</NotionPage>

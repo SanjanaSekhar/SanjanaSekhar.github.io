@@ -73,6 +73,22 @@
 
 .n-body .katex { font-size: 1.05em; }
 
+/* contact form */
+.n-contact { margin-top: 8px; }
+.n-contact form { max-width: 560px; padding: 0 6px; }
+.n-contact label { display: block; margin: 14px 0 0; }
+.n-contact label span { display: block; font-size: 13px; color: var(--n-sec); margin-bottom: 4px; }
+.n-contact input[type='text'], .n-contact input[type='email'], .n-contact textarea {
+  width: 100%; font: inherit; color: inherit; background: #fff; border: 1px solid var(--n-border); border-radius: 6px; padding: 8px 10px;
+}
+.n-contact textarea { resize: vertical; min-height: 120px; }
+.n-contact input:focus-visible, .n-contact textarea:focus-visible, .n-contact button:focus-visible { outline: 2px solid #c14c8a; outline-offset: 1px; }
+.n-contact button { margin-top: 16px; font: inherit; color: #fff; background: var(--n-text); border: 0; border-radius: 6px; padding: 8px 16px; cursor: pointer; }
+.n-contact button:disabled { opacity: 0.6; cursor: default; }
+.n-form-status { min-height: 24px; margin: 10px 0 0; }
+.n-form-note { font-size: 12.5px; line-height: 18px; color: var(--n-sec); margin: 6px 0 0; }
+.n-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
 .skip { position: absolute; left: -999px; top: 0; background: #2c2c2b; color: #fff; padding: 0.5rem 1rem; z-index: 10; }
 .skip:focus { left: 0.5rem; top: 0.5rem; }
 

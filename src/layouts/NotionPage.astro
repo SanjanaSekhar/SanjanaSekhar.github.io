@@ -87,6 +87,7 @@ const jsonLd = isHome
       <main id="main">
         <h1 class="n-title">{page.title}</h1>
         <div class="n-body" set:html={html} />
+        <slot />
       </main>
     </div>
   </body>

@@ -1,0 +1,64 @@
+---
+import { site } from '../data/site.js';
+// Rendered only once a Web3Forms access key is set in src/data/site.js.
+const key = site.web3formsKey;
+---
+
+{
+  key && (
+    <section class="n-contact" aria-labelledby="contact-heading">
+      <h2 class="n-h1" id="contact-heading">Get in touch</h2>
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value={key} />
+        <input type="hidden" name="subject" value="New message from sanjanasekhar.github.io" />
+        <input type="hidden" name="from_name" value="Website contact form" />
+        <input type="checkbox" name="botcheck" class="n-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label>
+          <span>Name</span>
+          <input type="text" name="name" required autocomplete="name" />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" required autocomplete="email" />
+        </label>
+        <label>
+          <span>Message</span>
+          <textarea name="message" rows="6" required />
+        </label>
+        <button type="submit">Send message</button>
+        <p class="n-form-status" role="status" aria-live="polite"></p>
+        <p class="n-form-note">
+          Messages are delivered to my email through <a href="https://web3forms.com" rel="noopener">Web3Forms</a>. Your name,
+          email and message are shared with that service for delivery.
+        </p>
+      </form>
+      <script>
+        const form = document.getElementById('contact-form');
+        const status = form?.querySelector('.n-form-status');
+        form?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const button = form.querySelector('button');
+          button.disabled = true;
+          status.textContent = 'Sending…';
+          try {
+            const res = await fetch(form.action, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(Object.fromEntries(new FormData(form))),
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+              form.reset();
+              status.textContent = 'Thanks, your message was sent.';
+            } else {
+              status.textContent = 'Something went wrong. Please try again or email me directly.';
+            }
+          } catch {
+            status.textContent = 'Something went wrong. Please try again or email me directly.';
+          }
+          button.disabled = false;
+        });
+      </script>
+    </section>
+  )
+}
