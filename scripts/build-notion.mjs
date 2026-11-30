@@ -24,7 +24,8 @@ const PAGES = {
   '10b56cc7-ef32-80ff-a028-d4f25b42bf57': 'art-photography-and-more',
 };
 const slugById = Object.fromEntries(Object.entries(PAGES).map(([id, s]) => [id.replace(/-/g, ''), s]));
-const urlFor = (slug) => (slug === 'index' ? '/' : `/${slug}/`);
+// The old "Art, Photography and more" page now lives inside the Leisure tab.
+const urlFor = (slug) => (slug === 'index' ? '/' : slug === 'art-photography-and-more' ? '/leisure/' : `/${slug}/`);
 
 const val = (b) => b?.value?.value || b?.value;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -39,8 +40,8 @@ const imageMap = new Map(); // key -> local url
 const counters = {};
 async function localImage(slug, key, src, id, table = 'block') {
   if (imageMap.has(key)) return imageMap.get(key);
-  counters[slug] = (counters[slug] || 0) + 1;
-  const nn = String(counters[slug]).padStart(2, '0');
+  // Stable names derived from the Notion block id, so regenerating never renames files.
+  const nn = (key.startsWith('cover:') ? 'cover-' : '') + id.replace(/-/g, '');
   const rawName = decodeURIComponent(src.split('?')[0].split('/').pop());
   const stem = rawName.replace(/\.[^.]+$/, '').replace(/[^A-Za-z0-9_-]+/g, '-').slice(0, 40);
   const generic = /^(image|untitled|[0-9a-f-]{20,})$/i.test(stem);
@@ -52,6 +53,7 @@ async function localImage(slug, key, src, id, table = 'block') {
     // Reuse the file already on disk (its extension may differ from the source name).
     const dir = path.join(outImg, slug);
     const hit = fs.existsSync(dir) && fs.readdirSync(dir).find((f) => f.startsWith(nn + (generic ? '.' : '-')));
+    if (!hit) throw new Error('Image not downloaded yet (run without --no-images): ' + rel);
     const found = hit ? `/images/${slug}/${hit}` : '/images/' + rel;
     imageMap.set(key, found);
     return found;
@@ -113,9 +115,10 @@ function inline(title) {
 }
 
 // ---------- blocks ----------
-async function renderPage(pageId, slug) {
+async function loadPage(pageId, slug) {
   const blocks = JSON.parse(fs.readFileSync(path.join(dataDir, pageId + '.json')));
   const page = val(blocks[pageId]);
+  let colFilter = () => true; // lets a caller drop individual columns while rendering
 
   async function renderList(ids) {
     let out = '';
@@ -152,8 +155,9 @@ async function renderPage(pageId, slug) {
       case 'quote': return `<blockquote${clsAttr('n-quote')}><div>${t}</div></blockquote>`;
       case 'bulleted_list': return `<li${clsAttr('')}><div>${t}</div>${kids ? `<div class="n-sub">${kids}</div>` : ''}</li>`;
       case 'column_list': {
-        const cols = v.content || [];
+        const cols = (v.content || []).filter((cid) => colFilter(val(blocks[cid]), blocks));
         const n = cols.length;
+        if (!n) return '';
         // Notion normalizes stored column ratios; missing ones share what is left.
         const raw = cols.map((cid) => val(blocks[cid]).format?.column_ratio);
         const known = raw.filter((r) => r != null).reduce((a, b) => a + b, 0);
@@ -187,14 +191,13 @@ async function renderPage(pageId, slug) {
     }
   }
 
-  const body = await renderList(page.content || []);
   let cover = null;
-  if (page.format?.page_cover) cover = await localImage(slug, 'cover:' + pageId, page.format.page_cover, pageId);
-  const title = (page.properties?.title || []).map((s) => s[0]).join('').trim();
+  // The old Art page's cover is unused now that its content lives inside the Leisure tab.
+  if (page.format?.page_cover && slug !== 'art-photography-and-more') cover = await localImage(slug, 'cover:' + pageId, page.format.page_cover, pageId);
+  const grab = (b) => (b?.properties?.title || []).map((s) => s[0]).join('').trim();
   const firstText = (() => {
     for (const id of page.content || []) {
       const v = val(blocks[id]);
-      const grab = (b) => (b?.properties?.title || []).map((s) => s[0]).join('').trim();
       if (v?.type === 'text' && grab(v)) return grab(v);
       if (v?.type === 'column_list') for (const cid of v.content) for (const bid of val(blocks[cid]).content || []) {
         const b = val(blocks[bid]);
@@ -203,23 +206,102 @@ async function renderPage(pageId, slug) {
     }
     return '';
   })();
-  fs.writeFileSync(path.join(outHtml, slug + '.html'), body);
   return {
-    slug,
-    id: pageId,
-    title,
-    icon: page.format?.page_icon || null,
-    cover,
-    coverY: page.format?.page_cover_position != null ? Number(((1 - page.format.page_cover_position) * 100).toFixed(2)) : 50,
-    description: firstText.replace(/\s+/g, ' ').slice(0, 200),
+    blocks, page, renderList, renderBlock, grab,
+    setColFilter: (f) => { colFilter = f; },
+    meta: {
+      slug,
+      id: pageId,
+      title: grab(page),
+      icon: page.format?.page_icon || null,
+      cover,
+      coverY: page.format?.page_cover_position != null ? Number(((1 - page.format.page_cover_position) * 100).toFixed(2)) : 50,
+      description: firstText.replace(/\s+/g, ' ').slice(0, 200),
+    },
   };
 }
 
+// ---------- compose the site's tabs ----------
+const ctx = {};
+for (const [id, slug] of Object.entries(PAGES)) ctx[slug] = await loadPage(id, slug);
+
+const write = (slug, html) => fs.writeFileSync(path.join(outHtml, slug + '.html'), html);
 const meta = [];
-for (const [id, slug] of Object.entries(PAGES)) {
-  meta.push(await renderPage(id, slug));
+
+// Subpages that stay as detail pages (each belongs to a tab).
+const PARENT = { leptoquarks: 'research', 'pixel-cnn': 'research', 'anomaly-detection': 'research', 'cms-roles': 'leadership-and-teaching', teaching: 'leadership-and-teaching' };
+for (const slug of Object.keys(PARENT)) {
+  const c = ctx[slug];
+  write(slug, await c.renderList(c.page.content || []));
+  meta.push({ ...c.meta, parent: PARENT[slug] });
   console.log('rendered', slug);
 }
+
+// Split the home page into sections by its top-level headings.
+const home = ctx.index;
+const sections = {};
+let current = null;
+for (const id of home.page.content) {
+  const v = val(home.blocks[id]);
+  if (v?.type === 'header') { current = home.grab(v); sections[current] = []; }
+  if (current) sections[current].push(id);
+}
+const section = (...names) => names.flatMap((n) => {
+  if (!sections[n]) throw new Error('Missing section: ' + n);
+  return sections[n];
+});
+const dropHeader = (ids) => ids.filter((id) => val(home.blocks[id]).type !== 'header');
+const colText = (c, blocks) => (c.content || []).map((id) => val(blocks[id])).map((b) => (b?.properties?.title || []).map((s) => s[0]).join('')).join(' ');
+const isResumeCol = (c, blocks) => /^\s*Resume\b/.test(colText(c, blocks));
+const isInstagramCol = (c, blocks) => /art_experiments/.test(colText(c, blocks));
+
+// The Resume link is not published; Instagram links move to the Leisure tab.
+const instagramCol = (() => {
+  for (const id of home.page.content) {
+    const v = val(home.blocks[id]);
+    if (v?.type !== 'column_list') continue;
+    for (const cid of v.content) if (isInstagramCol(val(home.blocks[cid]), home.blocks)) return val(home.blocks[cid]);
+  }
+  throw new Error('Instagram column not found');
+})();
+
+home.setColFilter((c, blocks) => !isResumeCol(c, blocks) && !isInstagramCol(c, blocks));
+write('index', await home.renderList(section('Introduction', 'Education', 'Awards')));
+meta.push({ ...home.meta });
+
+home.setColFilter(() => true);
+write('research', await home.renderList(section('Research Projects', 'Publications', 'Conferences/Workshops')));
+meta.push({
+  slug: 'research', id: 'composed', title: 'Research', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,
+  description: 'Physics research at the CMS experiment at CERN: a leptoquark search, neural networks for particle positions, and anomaly detection, with publications, conferences and workshops.',
+});
+
+write('leadership-and-teaching', await home.renderList(dropHeader(section('Positions of Responsibility'))));
+meta.push({
+  slug: 'leadership-and-teaching', id: 'composed', title: 'Leadership and teaching', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,
+  description: 'Roles in the CMS experiment at CERN (alignment, calibrations and data quality) and eight semesters as a teaching assistant at Johns Hopkins.',
+});
+
+// Leisure: her short intro, Instagram links, then everything from the old "Art, Photography and more" page.
+const art = ctx['art-photography-and-more'];
+const leisureIntro = dropHeader(section('Leisure')).filter((id) => val(home.blocks[id]).type !== 'page');
+const instaHtml = `<div class="n-cols" style="--n:2"><div class="n-col" style="--r:0.3">${await home.renderList(instagramCol.content)}</div><div class="n-col" style="--r:0.7"></div></div>`;
+write('leisure', (await home.renderList(leisureIntro)) + (await art.renderList(art.page.content || [])) + instaHtml);
+meta.push({
+  slug: 'leisure', id: 'composed', title: 'Leisure', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,
+  description: 'Fine art, photography, concerts, and the movies and TV shows Sanjana rewatches every year.',
+});
+
+// Placeholder for the Dirac Labs work; kept out of the sitemap and search results until it has content.
+write('professional-experience', '<p class="n-text tc-gray">Coming soon.</p>');
+meta.push({
+  slug: 'professional-experience', id: 'composed', title: 'Professional experience', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,
+  description: 'Professional experience of Sanjana Sekhar.', noindex: true,
+});
+
+const order = ['index', 'research', 'leadership-and-teaching', 'leisure', 'professional-experience', 'leptoquarks', 'pixel-cnn', 'anomaly-detection', 'cms-roles', 'teaching'];
+meta.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 fs.mkdirSync(path.join(root, 'src/data'), { recursive: true });
 fs.writeFileSync(path.join(root, 'src/data/notion-pages.json'), JSON.stringify(meta, null, 2));
+console.log('pages:', meta.map((m) => m.slug).join(', '));
 console.log('images:', imageMap.size);

@@ -10,6 +10,14 @@ import { site } from '../data/site.js';
 
 const { page, html } = Astro.props;
 const isHome = page.slug === 'index';
+const tabs = [
+  { slug: 'research', label: 'Research' },
+  { slug: 'leadership-and-teaching', label: 'Leadership and teaching' },
+  { slug: 'leisure', label: 'Leisure' },
+  { slug: 'professional-experience', label: 'Professional experience' },
+];
+// Detail pages (e.g. a project) highlight the tab they belong to.
+const activeTab = page.parent ?? page.slug;
 const path = Astro.url.pathname;
 const canonical = new URL(path, site.url).href;
 const title = isHome ? page.title : `${page.title} | ${site.name}`;
@@ -38,6 +46,7 @@ const jsonLd = isHome
     <title>{title}</title>
     <meta name="description" content={page.description} />
     <link rel="canonical" href={canonical} />
+    {page.noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -50,22 +59,22 @@ const jsonLd = isHome
   </head>
   <body class="notion">
     <a class="skip" href="#main">Skip to content</a>
-    <div class="n-topbar">
-      {
-        isHome ? (
-          <span class="here">{page.title}</span>
-        ) : (
-          <>
-            <a href="/">Sanjana Sekhar</a>
-            <span class="sep">/</span>
-            <span class="here">
-              {page.icon ? page.icon + ' ' : ''}
-              {page.title}
-            </span>
-          </>
-        )
-      }
-    </div>
+    <header class="n-topbar">
+      <a class="n-brand" href="/" aria-current={isHome ? 'page' : undefined}>Sanjana Sekhar</a>
+      <nav aria-label="Main">
+        <ul>
+          {
+            tabs.map((t) => (
+              <li>
+                <a href={`/${t.slug}/`} aria-current={activeTab === t.slug ? 'page' : undefined}>
+                  {t.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
     {
       page.cover && (
         <div class="n-cover">
