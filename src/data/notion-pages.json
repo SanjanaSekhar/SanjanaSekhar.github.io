@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "index",
+    "id": "8fccbe69-daec-4879-8241-02f090826675",
+    "title": "Sanjana Sekhar",
+    "icon": null,
+    "cover": "/images/index/07-PXL_20220520_190011975.jpg",
+    "coverY": 32.96,
+    "description": "Hi! I am a newly minted Physics Ph.D. from Johns Hopkins University, interested in scientific computation, data science, and user experience research. In my Ph.D., I spent time thinking about processe"
+  },
+  {
+    "slug": "leptoquarks",
+    "id": "3e27b1e7-8b39-439b-bc69-de97368d9a29",
+    "title": "Searching for virtual leptoquarks with the CMS detector",
+    "icon": "💥",
+    "cover": "/images/leptoquarks/05-CMS_lego.jpg",
+    "coverY": 28.87,
+    "description": "The Compact Muon Solenoid (CMS) experiment collects petabytes of proton-proton collision data using extremely sophisticated electronics and data acquisition systems. Experimental particle physicists h"
+  },
+  {
+    "slug": "pixel-cnn",
+    "id": "99fa2343-1ae4-4980-9784-66abfe44b94c",
+    "title": "Estimating particle positions in the CMS Pixel detector with CNNs",
+    "icon": "💥",
+    "cover": "/images/pixel-cnn/04-cms-pixel-phase1-grey-xray.png",
+    "coverY": 37.68,
+    "description": "The Pixel detector is the innermost part of the multi-layered multi-ton onion that is CMS. The Pixel detector tracks the movements of charged particles that are produced when billions of protons colli"
+  },
+  {
+    "slug": "anomaly-detection",
+    "id": "23154d6c-bcae-46e5-ad36-d03224f45234",
+    "title": "Density estimation for anomaly detection in two-tau final states",
+    "icon": "💥",
+    "cover": "/images/anomaly-detection/03-fetured-scaled.jpg",
+    "coverY": 61.94,
+    "description": "Physicists have come up with thousands of explanations for puzzling open questions in physics over the last century. For each model, experimental particle physicists at CERN create detailed experiment"
+  },
+  {
+    "slug": "cms-roles",
+    "id": "d40d0ca4-04b7-4228-8915-1b0846dd1670",
+    "title": "As an AlCaDb contact and a DQM shifter for the CMS Tracker",
+    "icon": "💥",
+    "cover": "/images/cms-roles/03-CMS_lego.jpg",
+    "coverY": 30.79,
+    "description": "Image from De Guio et. al."
+  },
+  {
+    "slug": "teaching",
+    "id": "10b56cc7-ef32-802a-9354-de2e349ef4e1",
+    "title": "As a teaching assistant at JHU",
+    "icon": "💥",
+    "cover": "/images/teaching/01-nasa_multi-axis_gimbal_rig.jpg",
+    "coverY": 80,
+    "description": "As a graduate student, I have spent 8 semesters as a teaching assistant, of which I was the head teaching assistant for 3 semesters. Graduate TAs at JHU conduct tutorials and review sessions, design h"
+  },
+  {
+    "slug": "art-photography-and-more",
+    "id": "10b56cc7-ef32-80ff-a028-d4f25b42bf57",
+    "title": "Art, Photography and more",
+    "icon": "💥",
+    "cover": "/images/art-photography-and-more/16-IMG_20201108_213825_175.jpg",
+    "coverY": 50,
+    "description": "I have been trained in art for 5 years in my childhood, but I have since explored various art forms on my own. I especially enjoy acrylic painting, and have recently been messing around with Procreate"
+  }
+]

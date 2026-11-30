@@ -1,0 +1,80 @@
+/* Recreates the look of the original Notion site (full-width page, mono font). */
+:root {
+  --n-text: #2c2c2b;
+  --n-sec: #7d7a75;
+  --n-border: #e6e5e3;
+  --n-mono: 'IBM Plex Mono', iawriter-mono, Nitti, Menlo, Courier, monospace;
+  --n-pad: 96px;
+}
+
+.notion { margin: 0; background: #fff; color: var(--n-text); font: 400 15px/24px var(--n-mono); -webkit-font-smoothing: antialiased; }
+.notion *, .notion *::before, .notion *::after { box-sizing: border-box; }
+.notion a { color: inherit; text-decoration: none; border-bottom: 0.05em solid color-mix(in srgb, currentcolor 40%, transparent); }
+.notion a:hover { border-bottom-color: currentcolor; }
+.notion .n-topbar a, .notion .n-pagelink, .notion .skip { border-bottom: 0; }
+
+/* text and highlight colors (Notion palette) */
+.tc-gray { color: #7d7a75; } .tc-brown { color: #9f765a; } .tc-orange { color: #d27b2d; }
+.tc-yellow { color: #cb9434; } .tc-teal { color: #50946e; } .tc-blue { color: #387dc9; }
+.tc-purple { color: #9a6bb4; } .tc-pink { color: #c14c8a; } .tc-red { color: #cf5148; }
+.bg-gray { background: #f0efed; } .bg-brown { background: #f5ede9; } .bg-orange { background: #fbebde; }
+.bg-yellow { background: #f9f3dc; } .bg-teal { background: #e0f3f7; } .bg-blue { background: #e5f2fc; }
+.bg-purple { background: #f3ebf9; } .bg-pink { background: #fae9f1; } .bg-red { background: #fce9e7; }
+
+/* top bar */
+.n-topbar { height: 45px; display: flex; align-items: center; padding: 0 12px; font-size: 14px; line-height: 20px; background: #fff; position: sticky; top: 0; z-index: 5; }
+.n-topbar a { text-decoration: none; padding: 2px 6px; border-radius: 4px; }
+.n-topbar a:hover { background: #f0efed; }
+.n-topbar .sep { color: #c9c7c4; padding: 0 2px; }
+.n-topbar .here { padding: 2px 6px; }
+
+/* cover and icon */
+.n-cover { height: 30vh; min-height: 140px; overflow: hidden; background: #f0efed; }
+.n-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.n-page { padding: 0 var(--n-pad) 120px; }
+.n-icon { font-size: 78px; line-height: 1; height: 78px; margin: -39px 8px 0; position: relative; pointer-events: none; }
+.n-title { font-size: 40px; line-height: 48px; font-weight: 700; margin: 0; padding: 0 8px; letter-spacing: 0; word-break: break-word; }
+.n-page.no-cover { padding-top: 40px; }
+.n-page.has-cover:not(.has-icon) .n-title { margin-top: 20px; }
+.n-page.has-icon .n-title { margin-top: 12px; }
+.n-body { padding-top: 16px; }
+
+/* blocks */
+.n-h1, .n-h2, .n-h3 { font-weight: 600; margin: 0; padding: 2px; border-radius: 6px; word-break: break-word; }
+.n-h1 { font-size: 28.125px; line-height: 36.5625px; margin: 30px 6px 6px; }
+.n-h2 { font-size: 22.5px; line-height: 29.25px; margin: 22px 6px 1px; }
+.n-h3 { font-size: 18.75px; line-height: 24.375px; margin: 16px 6px 1px; }
+.n-text { margin: 1px 0; padding: 3px 2px; white-space: pre-wrap; word-break: break-word; }
+.n-empty { padding: 3px 2px; min-height: 30px; }
+.n-quote { margin: 0; padding: 8px; }
+.n-quote > div { border-inline-start: 3px solid currentcolor; padding-inline: 14px; white-space: pre-wrap; word-break: break-word; }
+.n-bullets { list-style: none; margin: 0; padding: 0; }
+.n-bullets li { position: relative; padding: 3px 2px 3px 26px; white-space: pre-wrap; word-break: break-word; }
+.n-bullets li::before { content: '\2022'; position: absolute; left: 6px; top: 3px; font-size: 1.1em; }
+.n-bullets li > div { margin: 0; }
+.n-sub { margin: 0 0 0 -24px; padding-top: 2px; }
+.n-sub .n-text { padding-left: 26px; }
+.n-sub .n-bullets { margin-left: 24px; }
+.n-indent { margin-left: 24px; }
+
+.n-cols { display: flex; gap: 46px; width: 100%; }
+.n-col { flex: 0 0 calc((100% - 46px * (var(--n) - 1)) * var(--r)); min-width: 0; padding: 12px 0; display: flex; flex-direction: column; }
+.n-image { margin: 0; padding: 4px 0; }
+.n-image img { display: block; max-width: 100%; height: auto; }
+
+.n-pagelink { display: flex; align-items: center; gap: 6px; padding: 3px 2px; text-decoration: none; margin: 1px 0; }
+.n-pagelink .n-pagetitle { border-bottom: 1px solid currentcolor; opacity: 0.9; word-break: break-word; }
+.n-pagelink:hover { background: #f0efed; border-radius: 4px; }
+.n-pageicon { width: 24px; text-align: center; font-size: 18px; flex: none; }
+
+.n-body .katex { font-size: 1.05em; }
+
+.skip { position: absolute; left: -999px; top: 0; background: #2c2c2b; color: #fff; padding: 0.5rem 1rem; z-index: 10; }
+.skip:focus { left: 0.5rem; top: 0.5rem; }
+
+@media (max-width: 640px) {
+  :root { --n-pad: 20px; }
+  .n-cols { flex-direction: column; gap: 0; }
+  .n-col { flex: 1 1 auto; width: 100%; }
+  .n-title { font-size: 32px; line-height: 40px; }
+}

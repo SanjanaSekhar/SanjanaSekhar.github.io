@@ -1,0 +1,17 @@
+---
+import NotionPage from '../layouts/NotionPage.astro';
+import pages from '../data/notion-pages.json';
+
+const fragments = import.meta.glob('../content/notion/*.html', { query: '?raw', import: 'default', eager: true });
+
+export function getStaticPaths() {
+  return pages
+    .filter((p) => p.slug !== 'index')
+    .map((p) => ({ params: { slug: p.slug }, props: { page: p } }));
+}
+
+const { page } = Astro.props;
+const html = fragments[`../content/notion/${page.slug}.html`];
+---
+
+<NotionPage page={page} html={html} />

@@ -1,0 +1,84 @@
+---
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/400-italic.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '@fontsource/ibm-plex-mono/600-italic.css';
+import '@fontsource/ibm-plex-mono/700.css';
+import 'katex/dist/katex.min.css';
+import '../styles/notion.css';
+import { site } from '../data/site.js';
+
+const { page, html } = Astro.props;
+const isHome = page.slug === 'index';
+const path = Astro.url.pathname;
+const canonical = new URL(path, site.url).href;
+const title = isHome ? page.title : `${page.title} | ${site.name}`;
+
+const jsonLd = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: site.name,
+      url: site.url,
+      email: `mailto:${site.email}`,
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'Johns Hopkins University' },
+        { '@type': 'CollegeOrUniversity', name: 'Birla Institute of Technology and Science, Pilani, Goa' },
+      ],
+      sameAs: [site.linkedin, site.github],
+    }
+  : null;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={page.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={canonical} />
+    {page.cover && <meta property="og:image" content={new URL(page.cover, site.url).href} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body class="notion">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="n-topbar">
+      {
+        isHome ? (
+          <span class="here">{page.title}</span>
+        ) : (
+          <>
+            <a href="/">Sanjana Sekhar</a>
+            <span class="sep">/</span>
+            <span class="here">
+              {page.icon ? page.icon + ' ' : ''}
+              {page.title}
+            </span>
+          </>
+        )
+      }
+    </div>
+    {
+      page.cover && (
+        <div class="n-cover">
+          <img src={page.cover} alt="" style={`object-position: 50% ${page.coverY}%`} />
+        </div>
+      )
+    }
+    <div class:list={['n-page', page.cover ? 'has-cover' : 'no-cover', page.icon && 'has-icon']}>
+      {page.icon && <div class="n-icon" aria-hidden="true">{page.icon}</div>}
+      <main id="main">
+        <h1 class="n-title">{page.title}</h1>
+        <div class="n-body" set:html={html} />
+      </main>
+    </div>
+  </body>
+</html>
