@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Research | Sanjana Sekhar"
+  description="Physics research at the CMS experiment at CERN: a leptoquark search, a neural network for particle positions, and anomaly detection. Publications and awards."
+>
+  <div class="wrap">
+    <p class="eyebrow">research</p>
+    <h1>Research</h1>
+    <p class="lede">
+      My Ph.D. work was part of the Compact Muon Solenoid (CMS) experiment at the Large Hadron Collider. Large
+      collaborations like CMS run on shared tools, careful review and clear writing, which is the same set of
+      habits I use now in research development.
+    </p>
+
+    <div class="prose">
+      <h2 class="hl">Projects</h2>
+
+      <article class="entry">
+        <h3>Searching for virtual leptoquarks</h3>
+        <p>
+          The main part of my thesis was a statistical analysis searching for hypothetical particles called
+          leptoquarks, which appear in several theories that try to explain open questions in particle physics.
+          This was the first search among major collider experiments to look for the "virtual" (nonresonant)
+          first-generation scalar and vector types. Compared to previous searches, we exclude leptoquarks up to
+          four times more massive at 95% confidence. I was a main contributor, working with Oz Amram and
+          Morris Swartz. The result was presented at ICHEP 2024 and DPF-PHENO 2024.
+        </p>
+        <p class="links">
+          <a href="https://arxiv.org/abs/2503.20023" rel="noopener">arXiv:2503.20023</a>
+          <a href="https://github.com/SanjanaSekhar/DYAna/tree/LQstuff" rel="noopener">GitHub</a>
+        </p>
+      </article>
+
+      <article class="entry">
+        <h3>Neural networks for particle positions in the CMS Pixel detector</h3>
+        <p>
+          Locating where charged particles pass through the innermost detector needs to be both precise and fast.
+          We built a convolutional neural network that improves position accuracy by 5% over existing methods,
+          is 10% more memory efficient, and runs about 30 times faster at inference. It is being integrated into
+          the CMS software framework for data-taking in 2026, and was presented at the APS April Meeting 2021.
+        </p>
+        <p class="links">
+          <a href="https://github.com/SanjanaSekhar/PixelHitsCNN" rel="noopener">GitHub</a>
+        </p>
+      </article>
+
+      <article class="entry">
+        <h3>Anomaly detection in two-tau collisions</h3>
+        <p>
+          Instead of testing one theory at a time, which can take years per analysis, this project searches for
+          anything unusual in the data. We used deep-learning density estimation to model expected background
+          events, then trained classifiers to flag signal-like ones. With only 10% signal injected, the weakly
+          supervised approach reached the performance of a fully supervised one.
+        </p>
+        <p class="links">
+          <a href="https://journals.aps.org/prd/abstract/10.1103/rk29-518p" rel="noopener">Physical Review D</a>
+          <a href="https://arxiv.org/abs/2504.13249" rel="noopener">arXiv:2504.13249</a>
+          <a href="https://github.com/SanjanaSekhar/diTauCathode/tree/testing" rel="noopener">GitHub</a>
+        </p>
+      </article>
+
+      <article class="entry">
+        <h3>Earlier projects</h3>
+        <p>
+          For my bachelor's thesis in computer science I used LSTM networks to handle particle combinatorics in
+          the ATLAS detector. For my master's thesis in physics I wrote embedded C++ algorithms for FPGAs to
+          extract energy deposits of tau particles in CMS.
+        </p>
+      </article>
+
+      <h2 class="hl">Publications</h2>
+      <ul>
+        <li>
+          <strong>Search for t-channel scalar and vector leptoquark exchange in the high-mass dimuon and dielectron
+          spectra in proton-proton collisions at &radic;s = 13 TeV</strong>. CMS Collaboration; main contributors:
+          Sanjana Sekhar, Oz Amram, Morris Swartz. Accepted by JHEP.
+          <a href="https://arxiv.org/abs/2503.20023" rel="noopener">arXiv:2503.20023</a> (March 2025)
+        </li>
+        <li>
+          <strong>Weakly supervised anomaly detection with event-level variables</strong>. Liam Brennan, Tamas Almos
+          Vami, Oz Amram, Sanjana Sekhar, Yuta Takahashi, Louis Moureaux, Manuel Sommerhalder, Petar Maksimovic.
+          <a href="https://journals.aps.org/prd/abstract/10.1103/rk29-518p" rel="noopener">Phys. Rev. D 112, 055040</a> (September 2025)
+        </li>
+      </ul>
+
+      <h2 class="hl">Awards</h2>
+      <ul>
+        <li>
+          <a href="https://breakthroughprize.org/Laureates/1/L3994" rel="noopener">2025 Breakthrough Prize in Fundamental Physics</a>,
+          as a member of the CMS Collaboration (CERN).
+        </li>
+        <li>
+          <a href="https://physics-astronomy.jhu.edu/2021/04/23/justin-otter-bastian-pradenas-isu-ravi-sanjana-sekhar-and-nicholas-speeney-receive-graduate-teaching-awards/" rel="noopener">Rowland Prize for Innovation in Teaching</a> (2021), Johns Hopkins.
+        </li>
+        <li>
+          <a href="https://online-inspire.gov.in/" rel="noopener">INSPIRE Scholarship</a>, Department of Science and Technology, Government of India.
+        </li>
+      </ul>
+    </div>
+  </div>
+</Base>

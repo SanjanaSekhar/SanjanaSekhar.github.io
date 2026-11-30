@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+# Private review notes and Dirac Labs drafts must never be committed.
+# Remove the content line only when a page is approved for publishing.
+REVIEW.md
+src/content/dirac-labs/
+.claude/

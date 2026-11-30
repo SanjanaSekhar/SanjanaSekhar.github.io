@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+
+<Base
+  title="Beyond the lab | Sanjana Sekhar"
+  description="Art, photography, live music, and the shows and films Sanjana rewatches every year."
+>
+  <div class="wrap">
+    <p class="eyebrow">beyond the lab</p>
+    <h1>Beyond the lab</h1>
+    <p class="lede">
+      I deep-dive into dark comedy dramas, listen to progressive metal, lift weights, and host mock talk shows for
+      close friends. I also make art and take photographs, very much as an amateur.
+    </p>
+
+    <div class="prose">
+      <h2 class="hl">Art</h2>
+      <p>
+        I trained in art for five years as a child and have explored many forms since. I especially enjoy acrylic
+        painting, abstract geometric art in Procreate, and caricatures. My favourite styles are Optical Art and
+        Geometric Abstraction, and I love the Impressionist and Post-Impressionist movements.
+      </p>
+      <p><a href={site.instagramArt} rel="noopener">art_experiments on Instagram</a></p>
+
+      <h2 class="hl">Photography</h2>
+      <p>
+        I recently started capturing frames I find interesting. Places so far include Little Island and other
+        corners of New York City, Acadia National Park in Maine, and Washington, DC. My cat Kiwi is a frequent
+        subject.
+      </p>
+      <p><a href={site.instagramPhoto} rel="noopener">photoganj on Instagram</a></p>
+
+      <h2 class="hl">Concerts</h2>
+      <ul>
+        <li>Porcupine Tree at The Anthem, DC (2022)</li>
+        <li>Snarky Puppy at MGM National Harbor (2022)</li>
+        <li>Sleep Token at Baltimore Soundstage (2022)</li>
+        <li>Shakti at Wolf Trap, VA (2023)</li>
+        <li>Gary Clark Jr. at MGM Music Hall, MA (2024)</li>
+      </ul>
+
+      <h2 class="hl">Movies and TV I rewatch every year</h2>
+      <ul>
+        <li>Succession (2018–23)</li>
+        <li>The Bear (2022–present)</li>
+        <li>Severance (2023–present)</li>
+        <li>The Office (2005–2013)</li>
+        <li>Super Deluxe (2019)</li>
+        <li>Dune: Part Two (2024)</li>
+        <li>The Grand Budapest Hotel (2014)</li>
+        <li>The Big Lebowski (1998)</li>
+      </ul>
+    </div>
+  </div>
+</Base>

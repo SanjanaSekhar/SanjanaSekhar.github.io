@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site.js';
+import { diracHubVisible } from '../data/dirac.js';
+
+const {
+  title = site.title,
+  description = site.description,
+  jsonLd = null,
+  noindex = false,
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const canonical = new URL(path, site.url).href;
+const showDirac = diracHubVisible();
+
+const nav = [
+  ...(showDirac ? [{ href: '/dirac-labs/', label: 'Dirac Labs' }] : []),
+  { href: '/research/', label: 'Research' },
+  { href: '/leadership-and-teaching/', label: 'Leadership and teaching' },
+  { href: '/beyond-the-lab/', label: 'Beyond the lab' },
+  { href: '/contact/', label: 'Contact' },
+];
+const isActive = (href) => path === href || path.startsWith(href);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">sanjana sekhar</a>
+        <nav aria-label="Main">
+          <ul>
+            {
+              nav.map((n) => (
+                <li>
+                  <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>
+                    {n.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>&copy; {new Date().getFullYear()} {site.name}</span>
+        <span class="links">
+          <a href={`mailto:${site.email}`}>Email</a>
+          <a href={site.linkedin} rel="me noopener">LinkedIn</a>
+          <a href={site.github} rel="me noopener">GitHub</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

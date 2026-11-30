@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import { diracPages } from '../../data/dirac.js';
+import { site, diracNews } from '../../data/site.js';
+
+export function getStaticPaths() {
+  const pages = diracPages();
+  return pages.map((p) => ({
+    params: { slug: p.slug === 'index' ? undefined : p.slug },
+    props: { page: p, siblings: pages.filter((s) => s.slug !== 'index') },
+  }));
+}
+
+const { page, siblings } = Astro.props;
+const { Content, frontmatter, slug } = page;
+const isHub = slug === 'index';
+---
+
+<Base title={frontmatter.title} description={frontmatter.description} noindex={!!frontmatter.draft}>
+  <div class="wrap">
+    {
+      frontmatter.draft && (
+        <p class="draft-banner">
+          <strong>Draft for review.</strong> This page is visible only in local preview and is not part of the
+          published site.
+        </p>
+      )
+    }
+    <p class="eyebrow">{isHub ? 'dirac labs' : 'dirac labs / ' + (frontmatter.eyebrow ?? '')}</p>
+    <h1>{frontmatter.heading ?? frontmatter.title}</h1>
+    {frontmatter.lede && <p class="lede">{frontmatter.lede}</p>}
+
+    <div class="prose md">
+      <Content />
+    </div>
+
+    {
+      isHub && (
+        <>
+          <div class="prose">
+            <h2 class="hl">Explore</h2>
+          </div>
+          <ul class="cards">
+            {siblings.map((s) => (
+              <li>
+                <a class="card" href={`/dirac-labs/${s.slug}/`}>
+                  <h3>{s.frontmatter.heading ?? s.frontmatter.title}</h3>
+                  <p>{s.frontmatter.summary}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div class="prose">
+            <h2 class="hl">Dirac Labs</h2>
+            {site.diracWebsite && (
+              <p>
+                <a href={site.diracWebsite} rel="noopener">Visit the Dirac Labs website</a>
+              </p>
+            )}
+            <h3>In the news</h3>
+            <ul>
+              {diracNews.map((n) => (
+                <li>
+                  <a href={n.url} rel="noopener">{n.title}</a> <span class="meta">({n.outlet})</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </>
+      )
+    }
+  </div>
+</Base>
