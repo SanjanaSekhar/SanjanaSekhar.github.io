@@ -17,9 +17,17 @@ const tabs = [
     slug: 'research',
     label: 'Research',
     menu: [
-      { label: 'Research Projects', href: '/research/#research-projects' },
-      { label: 'Publications', href: '/publications/#publications' },
-      { label: 'Conferences and Workshops', href: '/publications/#conferences-workshops' },
+      {
+        label: 'Research Projects',
+        href: '/research/#research-projects',
+        // Nested dropdown: opens when the Research Projects entry is hovered or focused.
+        children: [
+          { label: 'Searching for virtual leptoquarks with the CMS detector', href: '/leptoquarks/' },
+          { label: 'Estimating particle positions in the CMS Pixel detector with CNNs', href: '/pixel-cnn/' },
+          { label: 'Density estimation for anomaly detection in two-tau final states', href: '/anomaly-detection/' },
+        ],
+      },
+      { label: 'Publications, Conferences and Workshops', href: '/publications/' },
     ],
   },
   {
@@ -102,8 +110,19 @@ const jsonLd = isHome
                 {t.menu && (
                   <ul class="n-menu" aria-label={`${t.label} sections`}>
                     {t.menu.map((m) => (
-                      <li>
-                        <a href={m.href}>{m.label}</a>
+                      <li class:list={[m.children && 'has-sub']}>
+                        <a href={m.href} aria-haspopup={m.children ? 'true' : undefined}>
+                          {m.label}
+                        </a>
+                        {m.children && (
+                          <ul class="n-submenu" aria-label={`${m.label} pages`}>
+                            {m.children.map((c) => (
+                              <li>
+                                <a href={c.href}>{c.label}</a>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -124,7 +143,7 @@ const jsonLd = isHome
     <div class:list={['n-page', page.cover ? 'has-cover' : 'no-cover', page.icon && 'has-icon']}>
       {page.icon && <div class="n-icon" aria-hidden="true">{page.icon}</div>}
       <main id="main">
-        <h1 class="n-title">{page.title}</h1>
+        <h1 class="n-title">{page.heading ?? page.title}</h1>
         <div class="n-body" set:html={html} />
         <slot />
       </main>

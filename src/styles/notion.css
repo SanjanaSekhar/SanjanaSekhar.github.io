@@ -34,9 +34,16 @@
 .n-topbar li.has-menu > a::after { content: ''; display: inline-block; margin-left: 6px; width: 5px; height: 5px; border-right: 1.5px solid currentcolor; border-bottom: 1.5px solid currentcolor; transform: translateY(-2px) rotate(45deg); }
 
 /* dropdown menus: hover and keyboard focus, right-aligned under their tab */
-.n-menu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid var(--n-border); border-radius: 8px; box-shadow: 0 8px 24px rgba(15, 15, 15, 0.12); z-index: 10; }
+.n-menu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; width: max-content; max-width: min(340px, 92vw); margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid var(--n-border); border-radius: 8px; box-shadow: 0 8px 24px rgba(15, 15, 15, 0.12); z-index: 10; }
 .n-menu li { margin: 0; }
-.n-menu a { display: block; padding: 6px 10px; white-space: nowrap; color: var(--n-text); border-radius: 6px; }
+.n-menu a { display: block; padding: 6px 10px; color: var(--n-text); border-radius: 6px; }
+/* nested dropdown for Research Projects */
+.n-submenu { display: none; list-style: none; margin: 0 0 4px 12px; padding: 0 0 0 8px; border-left: 2px solid var(--n-border); }
+.n-submenu li { margin: 0; }
+.n-submenu a { font-size: 13px; line-height: 18px; color: var(--n-sec); }
+.n-submenu a:hover, .n-submenu a:focus-visible { color: var(--n-text); }
+li.has-sub:hover > .n-submenu, li.has-sub:focus-within > .n-submenu { display: block; }
+li.has-sub > a::after { content: ''; display: inline-block; margin-left: 8px; width: 5px; height: 5px; border-right: 1.5px solid currentcolor; border-bottom: 1.5px solid currentcolor; transform: translateY(-2px) rotate(45deg); }
 .n-menu a:hover, .n-menu a:focus-visible { background: #f0efed; }
 li.has-menu:hover > .n-menu, li.has-menu:focus-within > .n-menu { display: block; }
 @media (hover: none) { .n-menu { display: none !important; } li.has-menu > a::after { display: none; } }

@@ -297,6 +297,25 @@ setTitle('849389af-59ce-4001-9a43-614ea861fdcf', [
   t.splice(i, 1, ['JHEP 12 (2025) 052', [['a', JHEP_URL], ['b'], ['h', 'red']]], [', ', [['b']]]);
 }
 
+// The leptoquark paper is now published, so the "will be submitted in October 2024" sentences are updated.
+{
+  const fixes = [
+    [/and will be submitted to the Journal of High Energy Physics in October 2024\./, 'and the paper has been published in the Journal of High Energy Physics.'],
+    [/and the final paper will be submitted to the Journal of High Energy Physics in October 2024\./, 'and the final paper has been published in the Journal of High Energy Physics.'],
+  ];
+  let applied = 0;
+  for (const c of [home, ctx.leptoquarks]) {
+    for (const b of Object.values(c.blocks)) {
+      for (const seg of val(b)?.properties?.title || []) {
+        for (const [re, to] of fixes) if (re.test(seg[0])) { seg[0] = seg[0].replace(re, to); applied++; }
+      }
+    }
+  }
+  if (applied !== 2) throw new Error(`Expected 2 "October 2024" fixes, applied ${applied}`);
+  // The leptoquark page was already written above; write it again with the updated sentence.
+  write('leptoquarks', await ctx.leptoquarks.renderList(ctx.leptoquarks.page.content || []));
+}
+
 // ----- Research tab: one clickable card per project, write-up on the right -----
 const stripReadMore = (id) => {
   const t = val(home.blocks[id]).properties?.title;
@@ -311,10 +330,12 @@ const groups = [];
   let g = null;
   for (const id of projIds.slice(1)) {
     const v = val(home.blocks[id]);
-    if (v.type === 'sub_header') { g = { head: id, rest: [], page: null }; groups.push(g); continue; }
+    if (v.type === 'sub_header') { g = { head: id, rest: [], links: [], page: null }; groups.push(g); continue; }
     if (!g) continue;
     if (v.type === 'page') { g.page = v; continue; }
     if (v.type === 'text' && !home.grab(v)) continue; // drop empty spacer lines
+    // Paper / GitHub lines come after the project's page link in the source; they move to the project page.
+    if (g.page) { g.links.push(id); continue; }
     if (v.type === 'text') stripReadMore(id);
     g.rest.push(id);
   }
@@ -325,6 +346,11 @@ for (const g of groups) {
   if (!slug) { researchHtml += (await home.renderList([g.head])) + (await home.renderList(g.rest)); continue; }
   const m = ctx[slug].meta;
   const href = urlFor(slug);
+  // Put the paper and GitHub links at the top of the project's own page.
+  if (g.links.length) {
+    const file = path.join(outHtml, slug + '.html');
+    write(slug, (await home.renderList(g.links)) + fs.readFileSync(file, 'utf8'));
+  }
   const card = `<a class="n-card" href="${href}"><img src="${m.cover}" alt="" loading="lazy" decoding="async" style="object-position:50% ${m.coverY}%" /><span class="n-card-title">${esc(m.title)}</span></a>`;
   const body = (await home.renderList([g.head])) + (await home.renderList(g.rest)) + `<p class="n-text n-readmore"><a href="${href}">Read more about this project</a></p>`;
   researchHtml += `<div class="n-project">${card}<div class="n-project-body">${body}</div></div>`;
@@ -344,7 +370,8 @@ const inspireNote = `<p class="n-text">A full list of publications can be found 
 write('publications',
   (await home.renderList([pubIds[0]])) + inspireNote + (await home.renderList(pubIds.slice(1))) + (await home.renderList(confIds)));
 meta.push({
-  slug: 'publications', id: 'composed', parent: 'research', title: 'Publications, Conferences and Workshops', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,
+  // The pink section headings already say what is here, so the page heading is just "Research".
+  slug: 'publications', id: 'composed', parent: 'research', title: 'Publications, Conferences and Workshops', heading: 'Research', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,
   description: 'Publications by Sanjana Sekhar in JHEP and Physical Review D, with the conferences, schools and workshops attended.',
 });
 
