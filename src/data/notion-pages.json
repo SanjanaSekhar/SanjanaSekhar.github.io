@@ -9,6 +9,16 @@
     "description": "Hi! I am a newly minted Physics Ph.D. from Johns Hopkins University, interested in scientific computation, data science, and user experience research. In my Ph.D., I spent time thinking about processe"
   },
   {
+    "slug": "professional-experience",
+    "id": "composed",
+    "title": "Professional Experience",
+    "icon": null,
+    "cover": "/images/index/cover-8fccbe69daec4879824102f090826675-PXL_20220520_190011975.jpg",
+    "coverY": 32.96,
+    "description": "Professional experience of Sanjana Sekhar.",
+    "noindex": true
+  },
+  {
     "slug": "research",
     "id": "composed",
     "title": "Research",
@@ -20,7 +30,7 @@
   {
     "slug": "leadership-and-teaching",
     "id": "composed",
-    "title": "Leadership and teaching",
+    "title": "Leadership and Teaching",
     "icon": null,
     "cover": "/images/index/cover-8fccbe69daec4879824102f090826675-PXL_20220520_190011975.jpg",
     "coverY": 32.96,
@@ -36,14 +46,13 @@
     "description": "Fine art, photography, concerts, and the movies and TV shows Sanjana rewatches every year."
   },
   {
-    "slug": "professional-experience",
+    "slug": "get-in-touch",
     "id": "composed",
-    "title": "Professional experience",
+    "title": "Get In Touch",
     "icon": null,
     "cover": "/images/index/cover-8fccbe69daec4879824102f090826675-PXL_20220520_190011975.jpg",
     "coverY": 32.96,
-    "description": "Professional experience of Sanjana Sekhar.",
-    "noindex": true
+    "description": "Get in touch with Sanjana Sekhar by email, GitHub, LinkedIn or the contact form."
   },
   {
     "slug": "leptoquarks",

@@ -10,11 +10,37 @@ import { site } from '../data/site.js';
 
 const { page, html } = Astro.props;
 const isHome = page.slug === 'index';
+// Tab order and dropdown entries. Dropdowns open on hover and keyboard focus.
 const tabs = [
-  { slug: 'research', label: 'Research' },
-  { slug: 'leadership-and-teaching', label: 'Leadership and teaching' },
-  { slug: 'leisure', label: 'Leisure' },
-  { slug: 'professional-experience', label: 'Professional experience' },
+  { slug: 'professional-experience', label: 'Professional Experience' },
+  {
+    slug: 'research',
+    label: 'Research',
+    menu: [
+      { label: 'Research Projects', href: '/research/#research-projects' },
+      { label: 'Publications', href: '/research/#publications' },
+      { label: 'Conferences and Workshops', href: '/research/#conferences-workshops' },
+    ],
+  },
+  {
+    slug: 'leadership-and-teaching',
+    label: 'Leadership and Teaching',
+    menu: [
+      { label: 'CMS Roles', href: '/cms-roles/' },
+      { label: 'Teaching Assistant', href: '/teaching/' },
+    ],
+  },
+  {
+    slug: 'leisure',
+    label: 'Leisure',
+    menu: [
+      { label: 'Art', href: '/leisure/#art' },
+      { label: 'Photography', href: '/leisure/#photography' },
+      { label: 'Concerts', href: '/leisure/#concerts' },
+      { label: 'Movies and TV', href: '/leisure/#movies-and-tv' },
+    ],
+  },
+  { slug: 'get-in-touch', label: 'Get In Touch' },
 ];
 // Detail pages (e.g. a project) highlight the tab they belong to.
 const activeTab = page.parent ?? page.slug;
@@ -65,10 +91,23 @@ const jsonLd = isHome
         <ul>
           {
             tabs.map((t) => (
-              <li>
-                <a href={`/${t.slug}/`} aria-current={activeTab === t.slug ? 'page' : undefined}>
+              <li class:list={[t.menu && 'has-menu']}>
+                <a
+                  href={`/${t.slug}/`}
+                  aria-current={activeTab === t.slug ? 'page' : undefined}
+                  aria-haspopup={t.menu ? 'true' : undefined}
+                >
                   {t.label}
                 </a>
+                {t.menu && (
+                  <ul class="n-menu" aria-label={`${t.label} sections`}>
+                    {t.menu.map((m) => (
+                      <li>
+                        <a href={m.href}>{m.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))
           }

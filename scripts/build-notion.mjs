@@ -119,6 +119,12 @@ async function loadPage(pageId, slug) {
   const blocks = JSON.parse(fs.readFileSync(path.join(dataDir, pageId + '.json')));
   const page = val(blocks[pageId]);
   let colFilter = () => true; // lets a caller drop individual columns while rendering
+  const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const idAttr = (v) => {
+    const text = (v.properties?.title || []).map((s) => s[0]).join('');
+    const id = slugify(text);
+    return id ? ` id="${id}"` : '';
+  };
 
   async function renderList(ids) {
     let out = '';
@@ -148,9 +154,10 @@ async function loadPage(pageId, slug) {
     const clsAttr = (extra) => ` class="${[extra, cc].filter(Boolean).join(' ')}"`;
     const kids = (v.type === 'text' || v.type === 'bulleted_list') && v.content?.length ? await renderList(v.content) : '';
     switch (v.type) {
-      case 'header': return `<h2${clsAttr('n-h1')}>${t}</h2>`;
-      case 'sub_header': return `<h3${clsAttr('n-h2')}>${t}</h3>`;
-      case 'sub_sub_header': return `<h4${clsAttr('n-h3')}>${t}</h4>`;
+      // Headings get an anchor id so the nav dropdowns can link to sections.
+      case 'header': return `<h2${idAttr(v)}${clsAttr('n-h1')}>${t}</h2>`;
+      case 'sub_header': return `<h3${idAttr(v)}${clsAttr('n-h2')}>${t}</h3>`;
+      case 'sub_sub_header': return `<h4${idAttr(v)}${clsAttr('n-h3')}>${t}</h4>`;
       case 'text': return t ? `<p${clsAttr('n-text')}>${t}</p>${kids ? `<div class="n-indent">${kids}</div>` : ''}` : `<p class="n-text n-empty">&nbsp;</p>`;
       case 'quote': return `<blockquote${clsAttr('n-quote')}><div>${t}</div></blockquote>`;
       case 'bulleted_list': return `<li${clsAttr('')}><div>${t}</div>${kids ? `<div class="n-sub">${kids}</div>` : ''}</li>`;
@@ -278,7 +285,7 @@ meta.push({
 
 write('leadership-and-teaching', await home.renderList(dropHeader(section('Positions of Responsibility'))));
 meta.push({
-  slug: 'leadership-and-teaching', id: 'composed', title: 'Leadership and teaching', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,
+  slug: 'leadership-and-teaching', id: 'composed', title: 'Leadership and Teaching', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,
   description: 'Roles in the CMS experiment at CERN (alignment, calibrations and data quality) and eight semesters as a teaching assistant at Johns Hopkins.',
 });
 
@@ -295,11 +302,24 @@ meta.push({
 // Placeholder for the Dirac Labs work; kept out of the sitemap and search results until it has content.
 write('professional-experience', '<p class="n-text tc-gray">Coming soon.</p>');
 meta.push({
-  slug: 'professional-experience', id: 'composed', title: 'Professional experience', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,
+  slug: 'professional-experience', id: 'composed', title: 'Professional Experience', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,
   description: 'Professional experience of Sanjana Sekhar.', noindex: true,
 });
 
-const order = ['index', 'research', 'leadership-and-teaching', 'leisure', 'professional-experience', 'leptoquarks', 'pixel-cnn', 'anomaly-detection', 'cms-roles', 'teaching'];
+// Get In Touch: the email / GitHub / LinkedIn icon row again (the form is added by the page template).
+const linksList = home.page.content.find((id) => {
+  const v = val(home.blocks[id]);
+  return v?.type === 'column_list' && v.content.some((cid) => /github\.com/.test(colText(val(home.blocks[cid]), home.blocks)));
+});
+home.setColFilter((c, blocks) => !isResumeCol(c, blocks) && !isInstagramCol(c, blocks));
+write('get-in-touch', await home.renderBlock(linksList));
+home.setColFilter(() => true);
+meta.push({
+  slug: 'get-in-touch', id: 'composed', title: 'Get In Touch', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,
+  description: 'Get in touch with Sanjana Sekhar by email, GitHub, LinkedIn or the contact form.',
+});
+
+const order = ['index', 'professional-experience', 'research', 'leadership-and-teaching', 'leisure', 'get-in-touch', 'leptoquarks', 'pixel-cnn', 'anomaly-detection', 'cms-roles', 'teaching'];
 meta.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 fs.mkdirSync(path.join(root, 'src/data'), { recursive: true });
 fs.writeFileSync(path.join(root, 'src/data/notion-pages.json'), JSON.stringify(meta, null, 2));
