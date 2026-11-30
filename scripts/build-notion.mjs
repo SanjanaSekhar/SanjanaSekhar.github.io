@@ -235,6 +235,32 @@ for (const [id, slug] of Object.entries(PAGES)) ctx[slug] = await loadPage(id, s
 const write = (slug, html) => fs.writeFileSync(path.join(outHtml, slug + '.html'), html);
 const meta = [];
 
+// ----- wording updates (applied to the Notion data before anything is written) -----
+{
+  const WORDING = [
+    // Anomaly detection: the paper is published (Phys. Rev. D 112, 055040, Sep 2025) and does use a normalizing flow.
+    { page: 'anomaly-detection', re: /the next stage involves training/, to: 'the next stage involved training' },
+    { page: 'anomaly-detection', re: /We plan to wrap up the experiments by December 2024, and publish to arXiv in February 2025\./, to: 'The results were published in Physical Review D in September 2025.' },
+    // Pixel CNN
+    { page: 'pixel-cnn', re: /I am building a CNN based algorithm/, to: 'I built a CNN based algorithm' },
+    { page: 'pixel-cnn', re: /for use in data-taking in 2026/, to: 'for use in data-taking at the High-Luminosity LHC (HL-LHC)' },
+    { page: 'pixel-cnn', re: /Currently, position determination algorithms in CMS used/, to: 'Currently, position determination algorithms in CMS use' },
+    { page: 'pixel-cnn', re: /was present at the/, to: 'was presented at the' },
+    // Home page
+    { page: 'index', re: /2019 - present \(8 semesters\)/, to: '2019 - 2025 (8 semesters)' },
+    { page: 'index', re: /August 2021 - July 2025/, to: 'August 2019 - December 2025' },
+  ];
+  for (const w of WORDING) {
+    let n = 0;
+    for (const b of Object.values(ctx[w.page].blocks)) {
+      for (const seg of val(b)?.properties?.title || []) {
+        if (w.re.test(seg[0])) { seg[0] = seg[0].replace(w.re, w.to); n++; }
+      }
+    }
+    if (n !== 1) throw new Error(`Wording fix expected once, applied ${n}x on ${w.page}: ${w.re}`);
+  }
+}
+
 // Subpages that stay as detail pages (each belongs to a tab).
 const PARENT = { leptoquarks: 'research', 'pixel-cnn': 'research', 'anomaly-detection': 'research', 'cms-roles': 'leadership-and-teaching', teaching: 'leadership-and-teaching' };
 for (const slug of Object.keys(PARENT)) {
