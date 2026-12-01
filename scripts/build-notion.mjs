@@ -320,7 +320,7 @@ const INTRO_HTML =
   'In my Ph.D., I spent time thinking about processes governing the interactions of the tiniest constituents of nature, and the scientific tools physicists use to perform large scale particle physics experiments. My research was in collaboration with the <a href="https://home.cern/science/experiments/cms" rel="noopener"><span class="tc-red">Compact Muon Solenoid Experiment (CMS)</span></a>, a magnificent apparatus located at the Large Hadron Collider in <a href="https://home.cern" rel="noopener">CERN</a>, Geneva.</div></blockquote>' +
   '<p class="n-text">Having spent several years dedicating myself to physics, I enjoy the delicious moments where several tiny parts loosely hold together to create grand systems. I now work in grants and research programs at an early-stage quantum sensing startup. My role spans end-to-end proposal development, effective communication and collaboration with professionals across the US and UK.<br><br>' +
   'In my free time I enjoy taking deep dives into dark comedy dramas and human behaviour. I am an amateur metalsmith and an overly doting cat parent. Contribution and service towards animal and human care are my emotional anchors.<br><br>' +
-  'Definitely reach out to me if anything on this website makes you curious for a chat.</p>';
+  'Definitely <a href="/get-in-touch/">reach out to me</a> if anything on this website makes you curious for a chat.</p>';
 const introRe = /(<div class="n-col" style="--r:0\.75">)[\s\S]*?(<\/div><\/div><div class="n-cols" style="--n:3">)/;
 if (!introRe.test(homeHtml)) throw new Error('intro replacement did not apply');
 write('index', homeHtml.replace(introRe, (_, a, b) => a + INTRO_HTML + b));
