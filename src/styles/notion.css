@@ -100,6 +100,12 @@ li.has-menu:hover > .n-menu, li.has-menu:focus-within > .n-menu { display: block
 .n-pagelink:hover { background: #f0efed; border-radius: 4px; }
 .n-pageicon { width: 24px; text-align: center; font-size: 18px; flex: none; }
 
+/* the bud logo to the left of every heading, including the page title */
+.n-title::before, .n-h1::before, .n-h2::before, .n-h3::before {
+  content: ''; display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.35em; vertical-align: -0.18em;
+  background: url('/logo.png') center / contain no-repeat;
+}
+
 .n-body .katex { font-size: 1.05em; }
 
 /* research projects: clickable image card on the left, write-up on the right */

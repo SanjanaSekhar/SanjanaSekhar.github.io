@@ -191,7 +191,7 @@ async function loadPage(pageId, slug) {
       case 'page': {
         const s = PAGES[v.id];
         if (!s || v.id === pageId) return '';
-        return `<a class="n-pagelink ${cc}" href="${urlFor(s)}"><span class="n-pageicon">${v.format?.page_icon || ''}</span><span class="n-pagetitle">${inline(v.properties?.title)}</span></a>`;
+        return `<a class="n-pagelink ${cc}" href="${urlFor(s)}"><span class="n-pagetitle">${inline(v.properties?.title)}</span></a>`;
       }
       default:
         console.warn('Unhandled block type', v.type, id);
@@ -221,7 +221,7 @@ async function loadPage(pageId, slug) {
       slug,
       id: pageId,
       title: grab(page),
-      icon: page.format?.page_icon || null,
+      icon: null, // Notion page icons (emoji) are intentionally dropped; the bud logo is used instead
       cover,
       coverY: page.format?.page_cover_position != null ? Number(((1 - page.format.page_cover_position) * 100).toFixed(2)) : 50,
       description: firstText.replace(/\s+/g, ' ').slice(0, 200),
