@@ -300,7 +300,7 @@ const instagramCol = (() => {
 })();
 
 home.setColFilter((c, blocks) => !isResumeCol(c, blocks) && !isInstagramCol(c, blocks));
-write('index', await home.renderList(section('Introduction', 'Education', 'Awards')));
+write('index', await home.renderList([...dropHeader(section('Introduction')), ...section('Education', 'Awards')]));
 meta.push({ ...home.meta });
 
 home.setColFilter(() => true);
@@ -385,7 +385,7 @@ for (const g of groups) {
   researchHtml += `<div class="n-project">${card}<div class="n-project-body">${body}</div></div>`;
 }
 // A plain link to the Publications page, so it is reachable without the hover dropdown (e.g. on phones).
-researchHtml += `<p class="n-text" style="margin-top:28px"><a href="/publications/">Publications, Conferences and Workshops &rarr;</a></p>`;
+researchHtml += `<p class="n-text" style="margin-top:28px"><a class="n-logolink" href="/publications/">Publications, Conferences and Workshops &rarr;</a></p>`;
 write('research', researchHtml);
 meta.push({
   slug: 'research', id: 'composed', title: 'Research', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,

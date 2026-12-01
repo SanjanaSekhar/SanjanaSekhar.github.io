@@ -49,7 +49,9 @@
 .n-submenu a { font-size: 13px; line-height: 18px; color: var(--n-sec); }
 .n-submenu a:hover, .n-submenu a:focus-visible { color: var(--n-text); }
 li.has-sub.open > .n-submenu { display: block; }
-.n-subtoggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: 0; padding: 6px 10px; font: inherit; color: var(--n-text); text-align: left; background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.n-subrow { display: flex; align-items: stretch; }
+.n-subrow > a { flex: 1 1 auto; }
+.n-subtoggle { display: flex; align-items: center; justify-content: center; flex: none; width: 34px; margin: 0; padding: 6px 10px; font: inherit; color: var(--n-text); text-align: left; background: none; border: 0; border-radius: 6px; cursor: pointer; }
 .n-subtoggle:hover, .n-subtoggle:focus-visible { background: #f0efed; }
 .n-subtoggle::after { content: ''; flex: none; width: 5px; height: 5px; border-right: 1.5px solid currentcolor; border-bottom: 1.5px solid currentcolor; transform: translateY(-2px) rotate(45deg); transition: transform 0.15s ease; }
 .n-subtoggle[aria-expanded='true']::after { transform: translateY(1px) rotate(-135deg); }
@@ -104,6 +106,12 @@ li.has-menu:hover > .n-menu, li.has-menu:focus-within > .n-menu { display: block
 /* the bud logo to the left of every heading, including the page title */
 .n-title::before, .n-h1::before, .n-h2::before, .n-h3::before {
   content: ''; display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.35em; vertical-align: -0.18em;
+  background: url('/logo.png') center / contain no-repeat;
+}
+
+.n-project-body .n-h2::before { display: none; } /* no bud on project headings */
+.n-pagelink::before, .n-logolink::before {
+  content: ''; display: inline-block; flex: none; width: 1.3em; height: 1.3em; margin-right: 0.4em; vertical-align: -0.3em;
   background: url('/logo.png') center / contain no-repeat;
 }
 

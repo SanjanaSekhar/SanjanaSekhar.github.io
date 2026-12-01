@@ -114,10 +114,11 @@ const jsonLd = isHome
                     {t.menu.map((m) => (
                       <li class:list={[m.children && 'has-sub']}>
                         {m.children ? (
-                          // Opens its list on click (not on hover).
-                          <button type="button" class="n-subtoggle" aria-expanded="false" aria-controls="sub-research-projects">
-                            {m.label}
-                          </button>
+                          // The label goes to the Research Projects section; the arrow opens the list on click.
+                          <div class="n-subrow">
+                            <a href={m.href}>{m.label}</a>
+                            <button type="button" class="n-subtoggle" aria-expanded="false" aria-controls="sub-research-projects" aria-label={`Show ${m.label} pages`}></button>
+                          </div>
                         ) : (
                           <a href={m.href}>{m.label}</a>
                         )}
@@ -158,7 +159,7 @@ const jsonLd = isHome
     <script>
       // "Research Projects" expands on click. It closes again when the dropdown closes, on Escape, or when focus leaves.
       document.querySelectorAll<HTMLElement>('li.has-sub').forEach((item) => {
-        const button = item.querySelector<HTMLButtonElement>(':scope > .n-subtoggle');
+        const button = item.querySelector<HTMLButtonElement>('.n-subtoggle');
         const menuItem = item.closest<HTMLElement>('li.has-menu');
         if (!button || !menuItem) return;
         const setOpen = (open: boolean) => {
