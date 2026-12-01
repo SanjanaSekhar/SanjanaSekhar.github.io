@@ -256,10 +256,6 @@ const meta = [];
     { page: 'leptoquarks', re: /30% better than theoretical estimates/, to: '30% tighter than those of all previous searches' },
     { page: 'index', re: /2021-2024 \(on and off\)/, to: '2022-2024' },
     { page: 'teaching', re: /I was the head teaching assistant for 3 semesters/, to: 'I was the sole head teaching assistant for 3 semesters' },
-    // Positioning: the introduction now matches the grants and research programs direction.
-    { page: 'index', re: /data science, and user experience research/, to: 'data science, and research program development' },
-    { page: 'index', re: /I am looking to pivot to fields where psychology, sociology and computer science meet, and I am extremely interested in /, to: 'I now work in grants and research programs, most recently at a quantum sensing startup, and I am looking for ' },
-    { page: 'index', re: /human-computer interaction, empathy-driven technology and inclusive design\./, to: 'grants, research development and research program management roles in STEM.' },
     // Home page
     { page: 'index', re: /2019 - present \(8 semesters\)/, to: '2019 - 2025 (8 semesters)' },
     { page: 'index', re: /August 2021 - July 2025/, to: 'August 2019 - December 2025' },
@@ -318,7 +314,16 @@ const homeHtml = (await home.renderList([...dropHeader(section('Introduction')),
   .replace('<div class="n-cols" style="--n:2">', '<div class="n-cols n-wrap" style="--n:2">')
   .replace(/<img src="\/images\/index\/274c374d492348b096055f38ac01f74d\.png" alt="" style="width:336px;aspect-ratio:[\d.]+"/, '<img src="/images/index/portrait.jpg" alt="Portrait of Sanjana Sekhar" style="width:252px;aspect-ratio:0.75"');
 if (!homeHtml.includes('portrait.jpg')) throw new Error('portrait replacement did not apply');
-write('index', homeHtml);
+// The introduction text is written by Sanjana (edited in a Claude doc, 2026-12-01), not taken from Notion.
+const INTRO_HTML =
+  '<blockquote class="n-quote"><div>Hi! I am a <span class="tc-red">Physics Ph.D. from Johns Hopkins University</span>, interested in developing research programs. I am currently at <a href="https://diraclabs.com" rel="noopener">Dirac Labs</a> as the Grants and Research Programs Lead. ' +
+  'In my Ph.D., I spent time thinking about processes governing the interactions of the tiniest constituents of nature, and the scientific tools physicists use to perform large scale particle physics experiments. My research was in collaboration with the <a href="https://home.cern/science/experiments/cms" rel="noopener"><span class="tc-red">Compact Muon Solenoid Experiment (CMS)</span></a>, a magnificent apparatus located at the Large Hadron Collider in <a href="https://home.cern" rel="noopener">CERN</a>, Geneva.</div></blockquote>' +
+  '<p class="n-text">Having spent several years dedicating myself to physics, I enjoy the delicious moments where several tiny parts loosely hold together to create grand systems. I now work in grants and research programs at an early-stage quantum sensing startup. My role spans end-to-end proposal development, effective communication and collaboration with professionals across the US and UK.<br><br>' +
+  'In my free time I enjoy taking deep dives into dark comedy dramas and human behaviour. I am an amateur metalsmith and an overly doting cat parent. Contribution and service towards animal and human care are my emotional anchors.<br><br>' +
+  'Definitely reach out to me if anything on this website makes you curious for a chat.</p>';
+const introRe = /(<div class="n-col" style="--r:0\.75">)[\s\S]*?(<\/div><\/div><div class="n-cols" style="--n:3">)/;
+if (!introRe.test(homeHtml)) throw new Error('intro replacement did not apply');
+write('index', homeHtml.replace(introRe, (_, a, b) => a + INTRO_HTML + b));
 meta.push({
   ...home.meta,
   description: 'Sanjana Sekhar is a physicist (Ph.D., Johns Hopkins and CERN) working in grants, research development and research program management, with a background in quantum sensing, particle physics and machine learning.',
