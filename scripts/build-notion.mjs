@@ -149,7 +149,8 @@ async function loadPage(pageId, slug) {
   async function renderBlock(id) {
     const v = val(blocks[id]);
     if (!v || v.alive === false) return '';
-    const t = inline(v.properties?.title);
+    // Subheadings are shown without the underline they carry in Notion.
+    const t = inline(v.type === 'sub_header' ? (v.properties?.title || []).map(([s, a = []]) => [s, a.filter((x) => x[0] !== '_')]) : v.properties?.title);
     const cc = colorClass(v.format?.block_color);
     const clsAttr = (extra) => ` class="${[extra, cc].filter(Boolean).join(' ')}"`;
     const kids = (v.type === 'text' || v.type === 'bulleted_list') && v.content?.length ? await renderList(v.content) : '';
@@ -372,10 +373,12 @@ for (const g of groups) {
   if (!slug) { researchHtml += (await home.renderList([g.head])) + (await home.renderList(g.rest)); continue; }
   const m = ctx[slug].meta;
   const href = urlFor(slug);
-  // Put the paper and GitHub links at the top of the project's own page.
+  // Put the paper and GitHub links at the bottom of the project's own page.
+  // Their blocks carry a red/pink text color in Notion; drop it so only the links are colored.
   if (g.links.length) {
+    for (const id of g.links) { const f = val(home.blocks[id]).format; if (f) delete f.block_color; }
     const file = path.join(outHtml, slug + '.html');
-    write(slug, (await home.renderList(g.links)) + fs.readFileSync(file, 'utf8'));
+    write(slug, fs.readFileSync(file, 'utf8') + `<div class="n-page-links">${await home.renderList(g.links)}</div>`);
   }
   const card = `<a class="n-card" href="${href}"><img src="${m.cover}" alt="" loading="lazy" decoding="async" style="object-position:50% ${m.coverY}%" /><span class="n-card-title">${esc(m.title)}</span></a>`;
   const body = (await home.renderList([g.head])) + (await home.renderList(g.rest)) + `<p class="n-text n-readmore"><a href="${href}">Read more about this project</a></p>`;
@@ -392,7 +395,7 @@ meta.push({
 // ----- Publications, conferences and workshops: its own page under Research -----
 const pubIds = sections['Publications'];
 const confIds = sections['Conferences/Workshops'];
-const inspireNote = `<p class="n-text">A full list of publications can be found at INSPIRE HEP (<a href="https://inspirehep.net/authors/2090104" rel="noopener">https://inspirehep.net/authors/2090104</a>).</p>`;
+const inspireNote = `<p class="n-text">A full list of publications can be found at <a href="https://inspirehep.net/authors/2090104" rel="noopener">INSPIRE HEP</a>.</p>`;
 write('publications',
   (await home.renderList([pubIds[0]])) + inspireNote + (await home.renderList(pubIds.slice(1))) + (await home.renderList(confIds)));
 meta.push({

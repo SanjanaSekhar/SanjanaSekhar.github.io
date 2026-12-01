@@ -3,6 +3,8 @@
   --n-text: #2c2c2b;
   --n-sec: #7d7a75;
   --n-border: #e6e5e3;
+  --n-link: #c14c8a;
+  --n-link-hover: #9d3a6f;
   --n-mono: 'IBM Plex Mono', iawriter-mono, Nitti, Menlo, Courier, monospace;
   --n-pad: 96px;
 }
@@ -11,6 +13,9 @@
 .notion *, .notion *::before, .notion *::after { box-sizing: border-box; }
 .notion a { color: inherit; text-decoration: none; border-bottom: 0.05em solid color-mix(in srgb, currentcolor 40%, transparent); }
 .notion a:hover { border-bottom-color: currentcolor; }
+/* One link style everywhere in the page text: the site's pink with a soft underline. */
+.n-body a, .n-contact a { color: var(--n-link); }
+.n-body a:hover, .n-contact a:hover { color: var(--n-link-hover); }
 .notion .n-topbar a, .notion .n-pagelink, .notion .skip { border-bottom: 0; }
 
 /* text and highlight colors (Notion palette) */
@@ -42,8 +47,12 @@
 .n-submenu li { margin: 0; }
 .n-submenu a { font-size: 13px; line-height: 18px; color: var(--n-sec); }
 .n-submenu a:hover, .n-submenu a:focus-visible { color: var(--n-text); }
-li.has-sub:hover > .n-submenu, li.has-sub:focus-within > .n-submenu { display: block; }
-li.has-sub > a::after { content: ''; display: inline-block; margin-left: 8px; width: 5px; height: 5px; border-right: 1.5px solid currentcolor; border-bottom: 1.5px solid currentcolor; transform: translateY(-2px) rotate(45deg); }
+li.has-sub.open > .n-submenu { display: block; }
+.n-subtoggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: 0; padding: 6px 10px; font: inherit; color: var(--n-text); text-align: left; background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.n-subtoggle:hover, .n-subtoggle:focus-visible { background: #f0efed; }
+.n-subtoggle::after { content: ''; flex: none; width: 5px; height: 5px; border-right: 1.5px solid currentcolor; border-bottom: 1.5px solid currentcolor; transform: translateY(-2px) rotate(45deg); transition: transform 0.15s ease; }
+.n-subtoggle[aria-expanded='true']::after { transform: translateY(1px) rotate(-135deg); }
+@media (prefers-reduced-motion: reduce) { .n-subtoggle::after { transition: none; } }
 .n-menu a:hover, .n-menu a:focus-visible { background: #f0efed; }
 li.has-menu:hover > .n-menu, li.has-menu:focus-within > .n-menu { display: block; }
 @media (hover: none) { .n-menu { display: none !important; } li.has-menu > a::after { display: none; } }

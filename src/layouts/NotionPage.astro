@@ -111,11 +111,16 @@ const jsonLd = isHome
                   <ul class="n-menu" aria-label={`${t.label} sections`}>
                     {t.menu.map((m) => (
                       <li class:list={[m.children && 'has-sub']}>
-                        <a href={m.href} aria-haspopup={m.children ? 'true' : undefined}>
-                          {m.label}
-                        </a>
+                        {m.children ? (
+                          // Opens its list on click (not on hover).
+                          <button type="button" class="n-subtoggle" aria-expanded="false" aria-controls="sub-research-projects">
+                            {m.label}
+                          </button>
+                        ) : (
+                          <a href={m.href}>{m.label}</a>
+                        )}
                         {m.children && (
-                          <ul class="n-submenu" aria-label={`${m.label} pages`}>
+                          <ul class="n-submenu" id="sub-research-projects" aria-label={`${m.label} pages`}>
                             {m.children.map((c) => (
                               <li>
                                 <a href={c.href}>{c.label}</a>
@@ -148,5 +153,25 @@ const jsonLd = isHome
         <slot />
       </main>
     </div>
+    <script>
+      // "Research Projects" expands on click. It closes again when the dropdown closes, on Escape, or when focus leaves.
+      document.querySelectorAll<HTMLElement>('li.has-sub').forEach((item) => {
+        const button = item.querySelector<HTMLButtonElement>(':scope > .n-subtoggle');
+        const menuItem = item.closest<HTMLElement>('li.has-menu');
+        if (!button || !menuItem) return;
+        const setOpen = (open: boolean) => {
+          item.classList.toggle('open', open);
+          button.setAttribute('aria-expanded', String(open));
+        };
+        button.addEventListener('click', () => setOpen(!item.classList.contains('open')));
+        menuItem.addEventListener('mouseleave', () => setOpen(false));
+        menuItem.addEventListener('focusout', (e) => {
+          if (!menuItem.contains(e.relatedTarget as Node | null)) setOpen(false);
+        });
+        menuItem.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { setOpen(false); button.focus(); }
+        });
+      });
+    </script>
   </body>
 </html>
