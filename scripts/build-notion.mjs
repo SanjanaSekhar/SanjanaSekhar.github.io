@@ -302,7 +302,7 @@ const instagramCol = (() => {
 home.setColFilter((c, blocks) => !isResumeCol(c, blocks) && !isInstagramCol(c, blocks));
 // The landing-page portrait is replaced with /images/index/portrait.jpg (kept in public/, not from Notion).
 const homeHtml = (await home.renderList([...dropHeader(section('Introduction')), ...section('Education', 'Awards')]))
-  .replace(/<img src="\/images\/index\/274c374d492348b096055f38ac01f74d\.png" alt="" style="width:336px;aspect-ratio:[\d.]+"/, '<img src="/images/index/portrait.jpg" alt="Portrait of Sanjana Sekhar" style="width:336px;aspect-ratio:0.75"');
+  .replace(/<img src="\/images\/index\/274c374d492348b096055f38ac01f74d\.png" alt="" style="width:336px;aspect-ratio:[\d.]+"/, '<img src="/images/index/portrait.jpg" alt="Portrait of Sanjana Sekhar" style="width:168px;aspect-ratio:0.75"');
 if (!homeHtml.includes('portrait.jpg')) throw new Error('portrait replacement did not apply');
 write('index', homeHtml);
 meta.push({ ...home.meta });
