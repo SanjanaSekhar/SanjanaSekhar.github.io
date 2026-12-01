@@ -95,6 +95,12 @@ li.has-menu:hover > .n-menu, li.has-menu:focus-within > .n-menu { display: block
 
 .n-cols { display: flex; gap: 46px; width: 100%; }
 .n-col { flex: 0 0 calc((100% - 46px * (var(--n) - 1)) * var(--r)); min-width: 0; padding: 12px 0; display: flex; flex-direction: column; }
+/* home intro: portrait floats left and the text wraps around it */
+.n-cols.n-wrap { display: block; }
+.n-cols.n-wrap::after { content: ''; display: block; clear: both; }
+.n-cols.n-wrap > .n-col { display: block; width: auto; padding: 0; }
+.n-cols.n-wrap > .n-col:first-child { float: left; width: 252px; max-width: 45%; margin: 12px 32px 12px 0; }
+@media (max-width: 640px) { .n-cols.n-wrap > .n-col:first-child { float: none; max-width: 100%; margin: 12px 0; } }
 .n-image { margin: 0; padding: 4px 0; }
 .n-image img { display: block; max-width: 100%; height: auto; }
 
