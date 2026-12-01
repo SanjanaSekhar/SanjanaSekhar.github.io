@@ -381,7 +381,7 @@ for (const g of groups) {
     write(slug, fs.readFileSync(file, 'utf8') + `<div class="n-page-links">${await home.renderList(g.links)}</div>`);
   }
   const card = `<a class="n-card" href="${href}"><img src="${m.cover}" alt="" loading="lazy" decoding="async" style="object-position:50% ${m.coverY}%" /><span class="n-card-title">${esc(m.title)}</span></a>`;
-  const body = (await home.renderList([g.head])) + (await home.renderList(g.rest)) + `<p class="n-text n-readmore"><a href="${href}">Read more about this project</a></p>`;
+  const body = (await home.renderList([g.head])) + (await home.renderList(g.rest)) + `<p class="n-text n-readmore"><a class="n-logolink" href="${href}">Read more about this project</a></p>`;
   researchHtml += `<div class="n-project">${card}<div class="n-project-body">${body}</div></div>`;
 }
 // A plain link to the Publications page, so it is reachable without the hover dropdown (e.g. on phones).
