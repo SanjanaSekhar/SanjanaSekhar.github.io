@@ -247,6 +247,19 @@ const meta = [];
     { page: 'pixel-cnn', re: /for use in data-taking in 2026/, to: 'for use in data-taking at the High-Luminosity LHC (HL-LHC)' },
     { page: 'pixel-cnn', re: /Currently, position determination algorithms in CMS used/, to: 'Currently, position determination algorithms in CMS use' },
     { page: 'pixel-cnn', re: /was present at the/, to: 'was presented at the' },
+    // Reconciled with the resume (11/30/26): one set of figures everywhere.
+    { page: 'pixel-cnn', re: /improvement in accuracy/, to: 'improvement in resolution' },
+    { page: 'pixel-cnn', re: /30 times faster at inference/, to: '50 times faster at inference' },
+    { page: 'pixel-cnn', re: /is currently being integrated into/, to: 'has been integrated into' },
+    { page: 'index', re: /by 5% and is orders of magnitude faster/, to: 'by 5% in resolution and is 50 times faster' },
+    { page: 'leptoquarks', re: /The limits on the signal strength are also /, to: 'The confidence limits are also ' },
+    { page: 'leptoquarks', re: /30% better than theoretical estimates/, to: '30% tighter than those of all previous searches' },
+    { page: 'index', re: /2021-2024 \(on and off\)/, to: '2022-2024' },
+    { page: 'teaching', re: /I was the head teaching assistant for 3 semesters/, to: 'I was the sole head teaching assistant for 3 semesters' },
+    // Positioning: the introduction now matches the grants and research programs direction.
+    { page: 'index', re: /data science, and user experience research/, to: 'data science, and research program development' },
+    { page: 'index', re: /I am looking to pivot to fields where psychology, sociology and computer science meet, and I am extremely interested in /, to: 'I now work in grants and research programs, most recently at a quantum sensing startup, and I am looking for ' },
+    { page: 'index', re: /human-computer interaction, empathy-driven technology and inclusive design\./, to: 'grants, research development and research program management roles in STEM.' },
     // Home page
     { page: 'index', re: /2019 - present \(8 semesters\)/, to: '2019 - 2025 (8 semesters)' },
     { page: 'index', re: /August 2021 - July 2025/, to: 'August 2019 - December 2025' },
@@ -306,7 +319,10 @@ const homeHtml = (await home.renderList([...dropHeader(section('Introduction')),
   .replace(/<img src="\/images\/index\/274c374d492348b096055f38ac01f74d\.png" alt="" style="width:336px;aspect-ratio:[\d.]+"/, '<img src="/images/index/portrait.jpg" alt="Portrait of Sanjana Sekhar" style="width:252px;aspect-ratio:0.75"');
 if (!homeHtml.includes('portrait.jpg')) throw new Error('portrait replacement did not apply');
 write('index', homeHtml);
-meta.push({ ...home.meta });
+meta.push({
+  ...home.meta,
+  description: 'Sanjana Sekhar is a physicist (Ph.D., Johns Hopkins and CERN) working in grants, research development and research program management, with a background in quantum sensing, particle physics and machine learning.',
+});
 
 home.setColFilter(() => true);
 
