@@ -32,7 +32,9 @@ const isActive = (href) => path === href || path.startsWith(href);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -46,7 +48,7 @@ const isActive = (href) => path === href || path.startsWith(href);
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/">sanjana sekhar</a>
+        <a class="brand" href="/"><img class="logo" src="/logo.png" alt="" width="30" height="30" />sanjana sekhar</a>
         <nav aria-label="Main">
           <ul>
             {

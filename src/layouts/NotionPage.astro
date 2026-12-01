@@ -81,7 +81,9 @@ const jsonLd = isHome
     <meta name="description" content={page.description} />
     <link rel="canonical" href={canonical} />
     {page.noindex && <meta name="robots" content="noindex, follow" />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
@@ -94,7 +96,7 @@ const jsonLd = isHome
   <body class="notion">
     <a class="skip" href="#main">Skip to content</a>
     <header class="n-topbar">
-      <a class="n-brand" href="/" aria-current={isHome ? 'page' : undefined}>Sanjana Sekhar</a>
+      <a class="n-brand" href="/" aria-current={isHome ? 'page' : undefined}><img class="n-logo" src="/logo.png" alt="" width="30" height="30" />Sanjana Sekhar</a>
       <nav aria-label="Main">
         <ul>
           {
