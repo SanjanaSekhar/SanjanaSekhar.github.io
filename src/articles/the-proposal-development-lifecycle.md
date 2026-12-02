@@ -4,8 +4,8 @@ heading: "The proposal development lifecycle"
 description: "How Sanjana Sekhar runs grant proposals end to end at a quantum sensing startup, from finding the right call to submission."
 summary: "What it takes to run a grant proposal at a five-person quantum sensing startup: finding the right call, building a consortium, setting up the bid, writing it and hitting submit."
 order: 1
-image: "/images/index/cover-8fccbe69daec4879824102f090826675-PXL_20220520_190011975.jpg"
-imagePos: "50% 33%"
+image: "/images/articles/proposal-lifecycle.svg"
+imagePos: "50% 0%"
 ---
 
 Most people picture grant writing as just writing. In practice, managing grants at a 5-person quantum sensing startup is a high-ownership multi-step endeavour.

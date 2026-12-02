@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" role="img" aria-label="Five stages of a grant proposal: find the call, build a consortium, set up the bid, write, submit">
+  <rect width="500" height="400" fill="#2c2c2b"/>
+  <g font-family="IBM Plex Mono, Menlo, Consolas, monospace" text-anchor="middle">
+    <line x1="52" y1="105" x2="448" y2="105" stroke="#6b6966" stroke-width="3"/>
+    <line x1="52" y1="105" x2="448" y2="105" stroke="#c14c8a" stroke-width="3" stroke-dasharray="4 8" opacity="0"/>
+    <g fill="#2c2c2b" stroke="#c14c8a" stroke-width="3">
+      <circle cx="52" cy="105" r="22"/>
+      <circle cx="152" cy="105" r="22"/>
+      <circle cx="252" cy="105" r="22"/>
+      <circle cx="352" cy="105" r="22"/>
+    </g>
+    <circle cx="448" cy="105" r="22" fill="#c14c8a"/>
+    <g fill="#ffffff" font-size="18" font-weight="700">
+      <text x="52" y="111">1</text>
+      <text x="152" y="111">2</text>
+      <text x="252" y="111">3</text>
+      <text x="352" y="111">4</text>
+      <text x="448" y="111">5</text>
+    </g>
+    <g fill="#e6e5e3" font-size="14">
+      <text x="52" y="152">Find the</text><text x="52" y="168">call</text>
+      <text x="152" y="152">Build a</text><text x="152" y="168">consortium</text>
+      <text x="252" y="152">Set up</text><text x="252" y="168">the bid</text>
+      <text x="352" y="152">Write</text><text x="352" y="168">it</text>
+      <text x="448" y="152">Submit</text>
+    </g>
+    <!-- a stack of proposal pages with a checklist -->
+    <g transform="translate(180 190) scale(0.8)">
+      <rect x="22" y="0" width="110" height="130" rx="4" fill="#4a4846"/>
+      <rect x="11" y="8" width="110" height="130" rx="4" fill="#6b6966"/>
+      <rect x="0" y="16" width="110" height="130" rx="4" fill="#f4f2ef"/>
+      <g stroke="#9a9792" stroke-width="3" stroke-linecap="round">
+        <line x1="34" y1="44" x2="94" y2="44"/>
+        <line x1="34" y1="66" x2="94" y2="66"/>
+        <line x1="34" y1="88" x2="80" y2="88"/>
+        <line x1="34" y1="110" x2="90" y2="110"/>
+      </g>
+      <g fill="none" stroke="#c14c8a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="12,42 16,47 23,38"/>
+        <polyline points="12,64 16,69 23,60"/>
+        <polyline points="12,86 16,91 23,82"/>
+        <polyline points="12,108 16,113 23,104"/>
+      </g>
+    </g>
+  </g>
+</svg>
