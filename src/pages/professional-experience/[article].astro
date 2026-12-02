@@ -1,0 +1,26 @@
+---
+import NotionPage from '../../layouts/NotionPage.astro';
+import pages from '../../data/notion-pages.json';
+import { articles } from '../../data/articles.js';
+
+export function getStaticPaths() {
+  return articles().map((a) => ({ params: { article: a.slug }, props: { a } }));
+}
+
+const { a } = Astro.props;
+const base = pages.find((p) => p.slug === 'professional-experience');
+const fm = a.frontmatter;
+const page = {
+  slug: a.slug,
+  parent: 'professional-experience',
+  title: fm.title.replace(/ \| Sanjana Sekhar$/, ''),
+  heading: fm.heading,
+  description: fm.description,
+  icon: null,
+  cover: base.cover,
+  coverY: base.coverY,
+};
+const html = `<div class="n-article">${await a.compiledContent()}</div>`;
+---
+
+<NotionPage page={page} html={html} />

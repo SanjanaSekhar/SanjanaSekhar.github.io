@@ -121,6 +121,19 @@ li.has-menu:hover > .n-menu, li.has-menu:focus-within > .n-menu { display: block
   background: url('/logo.png') center / contain no-repeat;
 }
 
+/* articles under Professional Experience */
+.n-article { max-width: 880px; padding: 0 6px; }
+.n-article p { margin: 1px 0 10px; padding: 3px 2px; }
+.n-article h2 { clear: both; font-size: 22.5px; line-height: 29.25px; font-weight: 600; margin: 30px 0 4px; padding: 2px; }
+.n-article h2::before { content: ''; display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.35em; vertical-align: -0.18em; background: url('/logo.png') center / contain no-repeat; }
+.n-article ul { margin: 4px 0 10px; padding-left: 28px; }
+.n-article li { padding: 2px 0; }
+.n-article::after { content: ''; display: block; clear: both; }
+.n-fig { float: right; clear: right; width: 42%; margin: 6px 0 14px 28px; }
+.n-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--n-border); border-radius: 4px; }
+.n-fig figcaption { margin-top: 6px; font-size: 12.5px; line-height: 18px; color: var(--n-sec); }
+@media (max-width: 700px) { .n-fig { float: none; width: 100%; margin: 12px 0; } }
+
 .n-body .katex { font-size: 1.05em; }
 
 /* research projects: clickable image card on the left, write-up on the right */

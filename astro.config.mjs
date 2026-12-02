@@ -5,10 +5,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://sanjanasekhar.github.io',
   integrations: [
-    sitemap({
-      // The Professional experience tab stays out of the sitemap until it has content.
-      filter: (page) => !page.includes('/professional-experience/'),
-    }),
+    sitemap(),
   ],
   trailingSlash: 'always',
   build: { format: 'directory' },

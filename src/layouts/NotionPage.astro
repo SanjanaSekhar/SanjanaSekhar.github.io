@@ -12,7 +12,14 @@ const { page, html } = Astro.props;
 const isHome = page.slug === 'index';
 // Tab order and dropdown entries. Dropdowns open on hover and keyboard focus.
 const tabs = [
-  { slug: 'professional-experience', label: 'Professional Experience' },
+  {
+    slug: 'professional-experience',
+    label: 'Professional Experience',
+    menu: [
+      { label: 'The proposal development lifecycle', href: '/professional-experience/the-proposal-development-lifecycle/' },
+      { label: 'AI tools for workflow optimization', href: '/professional-experience/ai-tools-for-workflow-optimization/' },
+    ],
+  },
   {
     slug: 'research',
     label: 'Research',

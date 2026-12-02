@@ -446,11 +446,29 @@ meta.push({
   description: 'Fine art, photography, concerts, and the movies and TV shows Sanjana rewatches every year.',
 });
 
-// Placeholder for the Dirac Labs work; kept out of the sitemap and search results until it has content.
-write('professional-experience', '<p class="n-text tc-gray">Coming soon.</p>');
+// Professional Experience: a role line and one clickable card per article (src/articles/*.md, served at /professional-experience/<slug>/).
+const articleDir = path.join(root, 'src/articles');
+const articles = fs.readdirSync(articleDir).filter((f) => f.endsWith('.md')).map((f) => {
+  const fm = {};
+  for (const line of fs.readFileSync(path.join(articleDir, f), 'utf8').split(/\r?\n/).slice(1)) {
+    if (line === '---') break;
+    const m = line.match(/^(\w+):\s*"?(.*?)"?\s*$/);
+    if (m) fm[m[1]] = m[2];
+  }
+  return { slug: f.replace(/\.md$/, ''), ...fm };
+}).sort((a, b) => Number(a.order) - Number(b.order));
+let peHtml = '<p class="n-text">I am the Grants and Research Programs Lead at <a href="https://diraclabs.com" rel="noopener">Dirac Labs</a> since March 2026.</p>';
+peHtml += '<h2 id="articles" class="n-h1">Articles</h2>';
+for (const a of articles) {
+  const href = `/professional-experience/${a.slug}/`;
+  const card = `<a class="n-card" href="${href}"><img src="${a.image}" alt="" loading="lazy" decoding="async" style="object-position:${a.imagePos || '50% 50%'}" /><span class="n-card-title">${esc(a.heading)}</span></a>`;
+  const body = `<h3 class="n-h2">${esc(a.heading)}</h3><p class="n-text">${esc(a.summary)}</p><p class="n-text n-readmore"><a class="n-logolink" href="${href}">Read the full article</a></p>`;
+  peHtml += `<div class="n-project">${card}<div class="n-project-body">${body}</div></div>`;
+}
+write('professional-experience', peHtml);
 meta.push({
   slug: 'professional-experience', id: 'composed', title: 'Professional Experience', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,
-  description: 'Professional experience of Sanjana Sekhar.', noindex: true,
+  description: 'Professional experience of Sanjana Sekhar: grants and research programs lead at Dirac Labs, with articles on running grant proposals and building AI tools for funding workflows.',
 });
 
 // Get In Touch: the email / GitHub / LinkedIn icon row again (the form is added by the page template).
