@@ -147,6 +147,37 @@ const jsonLd = isHome
           }
         </ul>
       </nav>
+      <button type="button" class="n-menubtn" aria-expanded="false" aria-controls="n-mobile-menu">Menu</button>
+      <div id="n-mobile-menu" class="n-mobile-menu" hidden>
+        <ul>
+          <li class="n-mm-top"><a href="/" aria-current={isHome ? 'page' : undefined}>Home</a></li>
+          {
+            tabs.map((t) => (
+              <li class="n-mm-top">
+                <a href={`/${t.slug}/`} aria-current={activeTab === t.slug ? 'page' : undefined}>{t.label}</a>
+                {t.menu && (
+                  <ul class="n-mm-sub">
+                    {t.menu.map((m) => (
+                      <li>
+                        <a href={m.href}>{m.label}</a>
+                        {m.children && (
+                          <ul class="n-mm-sub">
+                            {m.children.map((c) => (
+                              <li>
+                                <a href={c.href}>{c.label}</a>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </header>
     {
       page.cover && (
@@ -164,6 +195,27 @@ const jsonLd = isHome
       </main>
     </div>
     <script>
+      // Phone and tablet menu: a button opens a full list of every page. Closes on Escape, a tap outside, or a link tap.
+      const menuBtn = document.querySelector<HTMLButtonElement>('.n-menubtn');
+      const menuPanel = document.getElementById('n-mobile-menu');
+      if (menuBtn && menuPanel) {
+        const setMenu = (open: boolean) => {
+          menuPanel.hidden = !open;
+          menuBtn.setAttribute('aria-expanded', String(open));
+          menuBtn.textContent = open ? 'Close' : 'Menu';
+        };
+        menuBtn.addEventListener('click', () => setMenu(menuPanel.hidden));
+        menuPanel.addEventListener('click', (e) => {
+          if ((e.target as HTMLElement).closest('a')) setMenu(false);
+        });
+        document.addEventListener('click', (e) => {
+          if (!menuPanel.hidden && !(e.target as HTMLElement).closest('.n-topbar')) setMenu(false);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !menuPanel.hidden) { setMenu(false); menuBtn.focus(); }
+        });
+      }
+
       // "Research Projects" expands on click. It closes again when the dropdown closes, on Escape, or when focus leaves.
       document.querySelectorAll<HTMLElement>('li.has-sub').forEach((item) => {
         const button = item.querySelector<HTMLButtonElement>('.n-subtoggle');

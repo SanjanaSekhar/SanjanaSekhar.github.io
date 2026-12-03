@@ -182,31 +182,64 @@ li.has-menu:hover > .n-menu, li.has-menu:focus-within > .n-menu { display: block
 .skip { position: absolute; left: -999px; top: 0; background: #2c2c2b; color: #fff; padding: 0.5rem 1rem; z-index: 10; }
 .skip:focus { left: 0.5rem; top: 0.5rem; }
 
-/* phones: a compact header (name, then one swipeable row of tabs), not sticky, with bigger tap targets */
+/* ---------- touch screens and small windows (phones and tablets) ---------- */
+.n-menubtn, .n-mobile-menu { display: none; }
+@media (max-width: 900px), (hover: none) {
+  .n-topbar { min-height: 52px; padding: 4px 12px; flex-wrap: nowrap; justify-content: space-between; gap: 8px; }
+  .n-topbar nav { display: none; }
+  .n-topbar .n-brand { padding: 10px 6px; font-size: 16px; }
+  .n-menubtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; font: inherit; font-size: 14px; color: var(--n-text); background: #fff; border: 1px solid var(--n-border); border-radius: 8px; cursor: pointer; }
+  .n-menubtn::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentcolor; border-bottom: 1.5px solid currentcolor; transform: translateY(-2px) rotate(45deg); transition: transform 0.15s ease; }
+  .n-menubtn[aria-expanded='true']::after { transform: translateY(1px) rotate(-135deg); }
+  .n-mobile-menu { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--n-border); box-shadow: 0 12px 24px rgba(15, 15, 15, 0.12); max-height: calc(100vh - 56px); max-height: calc(100dvh - 56px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 12px 16px; }
+  .n-mobile-menu:not([hidden]) { display: block; }
+  .n-mobile-menu ul { list-style: none; margin: 0; padding: 0; }
+  .n-mobile-menu a { display: flex; align-items: center; min-height: 44px; padding: 8px 10px; border-radius: 8px; color: var(--n-text); border-bottom: 0; }
+  .n-mobile-menu a:active, .n-mobile-menu a:hover { background: #f0efed; }
+  .n-mobile-menu a[aria-current='page'] { box-shadow: inset 3px 0 #c14c8a; background: #faf3f7; }
+  .n-mobile-menu .n-mm-top > a { font-weight: 600; }
+  .n-mobile-menu .n-mm-sub { margin: 0 0 6px 14px; padding-left: 8px; border-left: 2px solid var(--n-border); }
+  .n-mobile-menu .n-mm-sub a { min-height: 40px; font-size: 14px; color: var(--n-sec); }
+  .n-mobile-menu .n-mm-sub .n-mm-sub { margin-left: 8px; }
+  .n-menu, li.has-menu > a::after { display: none !important; }
+  .n-h1, .n-h2, .n-h3 { scroll-margin-top: 64px; }
+}
+
+/* tablets: less side padding, roomier cards */
+@media (max-width: 1024px) {
+  :root { --n-pad: 40px; }
+  .notion .n-card { flex-basis: 34%; }
+  .n-cover { height: min(30vh, 200px); }
+  .n-project { gap: 24px; }
+}
+
+/* phones */
 @media (max-width: 700px) {
-  .n-topbar { position: static; min-height: 0; padding: 8px 12px 4px; gap: 2px 12px; }
-  .n-topbar nav { margin-left: 0; width: 100%; }
-  .n-topbar nav > ul { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 2px; padding-bottom: 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .n-topbar nav > ul::-webkit-scrollbar { display: none; }
-  .n-topbar nav > ul > li { flex: none; }
-  .n-topbar nav a { padding: 8px 10px; white-space: nowrap; }
-  .n-topbar .n-brand { padding: 6px 4px; }
-  .n-menu { display: none !important; }
-  li.has-menu > a::after { display: none; }
   .n-cover { height: 16vh; min-height: 90px; }
-  .n-h1, .n-h2, .n-h3 { scroll-margin-top: 16px; }
   .n-page { padding-bottom: 72px; }
   .n-body { padding-top: 8px; }
-  .n-title { margin-top: 12px; }
   .n-body, .n-article { overflow-wrap: break-word; }
   .n-h1 { font-size: 22px; line-height: 29px; margin-top: 24px; }
   .n-h2, .n-article h2 { font-size: 19px; line-height: 26px; }
   .n-h3 { font-size: 17px; line-height: 23px; }
-  .n-title { font-size: 28px; line-height: 36px; }
+  .n-title { font-size: 28px; line-height: 36px; margin-top: 12px; }
+  .n-body p, .n-bullets li { line-height: 25px; }
+  .n-pagelink, .n-body a.n-logolink { padding-top: 6px; padding-bottom: 6px; }
+  .n-contact input[type='text'], .n-contact input[type='email'], .n-contact textarea { font-size: 16px; } /* stops iOS zooming on focus */
+  .n-contact button { width: 100%; min-height: 46px; }
 }
+
+@media (max-width: 640px) {
+  .n-menubtn { padding: 0 12px; }
+}
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.notion { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 
 @media (max-width: 640px) {
   :root { --n-pad: 20px; }
   .n-cols { flex-direction: column; gap: 0; }
   .n-col { flex: 1 1 auto; width: 100%; }
 }
+
+.n-fig a { display: block; border-bottom: 0 !important; }
