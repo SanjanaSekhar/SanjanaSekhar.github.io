@@ -422,8 +422,20 @@ meta.push({
 const pubIds = sections['Publications'];
 const confIds = sections['Conferences/Workshops'];
 const inspireNote = `<p class="n-text">A full list of publications can be found at <a href="https://inspirehep.net/authors/2090104" rel="noopener">INSPIRE HEP</a>.</p>`;
+// Conferences/Workshops come as two Notion columns (names, dates). Zip them into one borderless table so each date stays on its event's row.
+let confHtml = await home.renderList(confIds);
+confHtml = confHtml.replace(
+  /<div class="n-cols" style="--n:2"><div class="n-col" style="--r:[\d.]+">([\s\S]*?)<\/div><div class="n-col" style="--r:[\d.]+">([\s\S]*?)<\/div><\/div>/,
+  (all, names, dates) => {
+    const items = (s) => [...s.matchAll(/<p class="n-text[^"]*">([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+    const n = items(names), d = items(dates);
+    if (!n.length || n.length !== d.length) throw new Error(`Conferences: ${n.length} names vs ${d.length} dates`);
+    return `<table class="n-conf"><tbody>${n.map((x, i) => `<tr><td class="n-conf-name">${x}</td><td class="n-conf-date">${d[i]}</td></tr>`).join('')}</tbody></table>`;
+  },
+);
+if (!confHtml.includes('n-conf')) throw new Error('Conferences table was not built');
 write('publications',
-  (await home.renderList([pubIds[0]])) + inspireNote + (await home.renderList(pubIds.slice(1))) + (await home.renderList(confIds)));
+  (await home.renderList([pubIds[0]])) + inspireNote + (await home.renderList(pubIds.slice(1))) + confHtml);
 meta.push({
   // The pink section headings already say what is here, so the page heading is just "Research".
   slug: 'publications', id: 'composed', parent: 'research', title: 'Publications, Conferences and Workshops', heading: 'Research', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,

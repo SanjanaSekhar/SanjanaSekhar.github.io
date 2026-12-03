@@ -24,7 +24,7 @@ Once we commit to writing a grant together, my job becomes project management. P
 
 ## The writing process
 
-Over the 13 proposals I have written so far (from project pitches and outlines, to white papers and large technical proposals), I have streamlined my order of operations.
+Over the 10+ proposals I have written so far for US and UK federal agencies, national labs and civic funders (from project pitches and outlines, to white papers and large technical proposals), I have streamlined my order of operations.
 
 - I build the project budget first. When leading bid writing in multi-partner proposals, we work either within the requirements set down by the funder (like for STTRs) or based on what kind of work each partner must accomplish. Building the budget requires a detailed accounting of labour, materials, capital equipment, indirect costs, travel costs and more. Each line item is backed up via online documentation, vendor quotes, or past work conducted by the team. Usually, the labour category is the most flexible, as building quantum sensing hardware is expensive and requires multiple pieces of equipment.
 - I then build the project plan - either in the form of work packages or in quarterly chunks. Based on the level of detail expected in the proposal, we often break up each work package into multiple tasks, with specific deliverables, and the associated dependencies. Milestones are identified biannually to ensure realistic timelines. A Gantt chart helps to provide a visual representation of the project plan. Once the timeline and actions are decided on, I abstract it out into key technical objectives, with specific metrics for performance improvements.

@@ -121,8 +121,20 @@ li.has-menu:hover > .n-menu, li.has-menu:focus-within > .n-menu { display: block
   background: url('/logo.png') center / contain no-repeat;
 }
 
+/* conferences and workshops: borderless table, each date on its event's row */
+.n-conf { width: 100%; border-collapse: collapse; border: 0; margin: 4px 0 12px; }
+.n-conf td { border: 0; padding: 4px 2px; vertical-align: top; }
+.n-conf-name { width: 72%; padding-right: 24px; }
+.n-conf-date { width: 28%; white-space: nowrap; color: var(--n-sec); }
+@media (max-width: 760px) {
+  .n-conf, .n-conf tbody, .n-conf tr, .n-conf td { display: block; width: 100%; }
+  .n-conf tr { padding: 6px 0; }
+  .n-conf-name { padding-right: 0; }
+  .n-conf-date { white-space: normal; font-size: 13px; line-height: 20px; }
+}
+
 /* articles under Professional Experience */
-.n-article { max-width: 880px; padding: 0 6px; }
+.n-article { max-width: none; padding: 0 6px; } /* fills the page width at any screen size */
 .n-article p { margin: 1px 0 10px; padding: 3px 2px; }
 .n-article h2 { clear: both; font-size: 22.5px; line-height: 29.25px; font-weight: 600; margin: 30px 0 4px; padding: 2px; }
 .n-article ul { margin: 4px 0 10px; padding-left: 28px; }
@@ -170,9 +182,31 @@ li.has-menu:hover > .n-menu, li.has-menu:focus-within > .n-menu { display: block
 .skip { position: absolute; left: -999px; top: 0; background: #2c2c2b; color: #fff; padding: 0.5rem 1rem; z-index: 10; }
 .skip:focus { left: 0.5rem; top: 0.5rem; }
 
+/* phones: a compact header (name, then one swipeable row of tabs), not sticky, with bigger tap targets */
+@media (max-width: 700px) {
+  .n-topbar { position: static; min-height: 0; padding: 8px 12px 4px; gap: 2px 12px; }
+  .n-topbar nav { margin-left: 0; width: 100%; }
+  .n-topbar nav > ul { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 2px; padding-bottom: 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .n-topbar nav > ul::-webkit-scrollbar { display: none; }
+  .n-topbar nav > ul > li { flex: none; }
+  .n-topbar nav a { padding: 8px 10px; white-space: nowrap; }
+  .n-topbar .n-brand { padding: 6px 4px; }
+  .n-menu { display: none !important; }
+  li.has-menu > a::after { display: none; }
+  .n-cover { height: 16vh; min-height: 90px; }
+  .n-h1, .n-h2, .n-h3 { scroll-margin-top: 16px; }
+  .n-page { padding-bottom: 72px; }
+  .n-body { padding-top: 8px; }
+  .n-title { margin-top: 12px; }
+  .n-body, .n-article { overflow-wrap: break-word; }
+  .n-h1 { font-size: 22px; line-height: 29px; margin-top: 24px; }
+  .n-h2, .n-article h2 { font-size: 19px; line-height: 26px; }
+  .n-h3 { font-size: 17px; line-height: 23px; }
+  .n-title { font-size: 28px; line-height: 36px; }
+}
+
 @media (max-width: 640px) {
   :root { --n-pad: 20px; }
   .n-cols { flex-direction: column; gap: 0; }
   .n-col { flex: 1 1 auto; width: 100%; }
-  .n-title { font-size: 32px; line-height: 40px; }
 }

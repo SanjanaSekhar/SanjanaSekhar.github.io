@@ -4,7 +4,7 @@ heading: "AI tools for workflow optimization"
 description: "How Sanjana Sekhar built a set of scheduled AI agents that find, brief and score funding calls for a quantum sensing startup."
 summary: "A small team of scheduled AI agents that scan 60+ funding sources, brief and score each call, and keep a searchable proposal history, and how I made them reliable."
 order: 2
-image: "/images/articles/funding-triage-dashboard.png"
+image: "/images/articles/wireframe-funding-triage.svg"
 imagePos: "0% 0%"
 ---
 
@@ -12,9 +12,9 @@ Since I started at Dirac Labs, I have been the only person working on grants at 
 
 ## The grants monitor
 
-<figure class="n-fig"><img src="/images/articles/funding-triage-dashboard.png" alt="Funding triage dashboard listing open funding calls with filters for fit score, deadline, country, route and theme" width="1400" height="760" loading="lazy" /><figcaption>The funding triage dashboard, filtered by fit, deadline, country and theme.</figcaption></figure>
+<figure class="n-fig"><img src="/images/articles/wireframe-funding-triage.svg" alt="Wireframe of a funding triage dashboard with filters, a fit-color legend and a list of calls ranked by time remaining and fit" width="1400" height="760" loading="lazy" /><figcaption>Wireframe of the funding triage dashboard, filtered by fit, deadline, region and theme.</figcaption></figure>
 
-<figure class="n-fig"><img src="/images/articles/grants-monitor-database.png" alt="Grants and competitions monitor database with opportunity, country, deadline, fit score, funder, themes and type columns" width="1400" height="676" loading="lazy" /><figcaption>The grants and competitions monitor database the agent writes to.</figcaption></figure>
+<figure class="n-fig"><img src="/images/articles/wireframe-grants-monitor.svg" alt="Wireframe of an opportunity database table with columns for opportunity, region, deadline, fit, funder, link, themes and type" width="1400" height="676" loading="lazy" /><figcaption>Wireframe of the opportunity database the agent writes to (placeholder data).</figcaption></figure>
 
 Every weekday morning, an AI monitor sweeps more than 60 funding sources across the US, the UK, Europe, and India. A core set of 9 high-traffic portals, such as Grants.gov, the DoD SBIR site and Innovate UK, is checked on every run. The rest are grouped by theme into 5 weekday buckets: US defense on Mondays, US space and transport (plus India and allied countries) on Tuesdays, US energy and environment on Wednesdays, the UK on Thursdays, and ESA, the EU and NATO on Fridays. Over a working week, the whole list is covered.
 
@@ -24,7 +24,7 @@ I built a dashboard using Claude Artifacts to show me a visual snapshot of propo
 
 ## The solicitation intake scanner
 
-<figure class="n-fig"><img src="/images/articles/opportunity-brief-slide.png" alt="One-slide summary of a funding call showing dates and funding, pathway to award, documents needed, partners and relevant topics" width="910" height="509" loading="lazy" /><figcaption>A one-slide summary of a call, from the rolling opportunities deck.</figcaption></figure>
+<figure class="n-fig"><img src="/images/articles/wireframe-opportunity-brief.svg" alt="Wireframe of a one-slide summary of a funding call with panels for dates, pathway to award, documents, partners and relevant topics" width="910" height="509" loading="lazy" /><figcaption>Wireframe of a one-slide call summary from the rolling opportunities deck.</figcaption></figure>
 
 While the daily monitor looks for interesting opportunities, I identify the calls that are highly relevant and save all the associated documentation. An AI solicitation-intake scanner reads newly saved documents each morning. It groups the amendments, Q&A documents, templates, and guidance, and sorts them into an associated folder per agency. For each call, the agent prepares a short brief as a Word document, with a type tag (white paper, full proposal, idea or event) and a fit rating. The brief summarizes the key aspects of the proposal topic, builds a table containing important dates, points of contact, funding amount, and all relevant URLs. Critical blockers that determine eligibility are tailored to Dirac Labs and noted. A separate review agent then fact-checks every date, figure, quote and link in the brief against the source documents and fixes anything that's incorrect, to prevent hallucinations.
 
