@@ -140,8 +140,8 @@ li.has-menu:hover > .n-menu, li.has-menu:focus-within > .n-menu { display: block
 .n-article ul { margin: 4px 0 10px; padding-left: 28px; }
 .n-article li { padding: 2px 0; }
 .n-article::after { content: ''; display: block; clear: both; }
-.n-fig { float: right; clear: right; width: 36%; margin: 6px 0 14px 28px; }
-.n-article .n-fig:nth-of-type(even) { float: left; clear: left; margin: 6px 28px 14px 0; } /* images alternate right, left, right... and text wraps continuously around them */
+.n-fig { float: right; clear: both; width: 36%; margin: 6px 0 14px 28px; }
+.n-article .n-fig:nth-of-type(even) { float: left; clear: both; margin: 6px 28px 14px 0; } /* images alternate right, left, right... and text wraps continuously around them */
 .n-fig-doc { width: 25%; }
 .n-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--n-border); border-radius: 4px; }
 .n-fig figcaption { margin-top: 6px; font-size: 12.5px; line-height: 18px; color: var(--n-sec); }
