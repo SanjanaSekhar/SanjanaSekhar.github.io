@@ -314,6 +314,24 @@ const homeHtml = (await home.renderList([...dropHeader(section('Introduction')),
   .replace('<div class="n-cols" style="--n:2">', '<div class="n-cols n-wrap" style="--n:2">')
   .replace(/<img src="\/images\/index\/274c374d492348b096055f38ac01f74d\.png" alt="" style="width:336px;aspect-ratio:[\d.]+"/, '<img src="/images/index/portrait.jpg" alt="Portrait of Sanjana Sekhar" style="width:252px;aspect-ratio:0.75"');
 if (!homeHtml.includes('portrait.jpg')) throw new Error('portrait replacement did not apply');
+// Articles (src/articles/*.md): cards shown on the home page and on Professional Experience.
+const articleDir = path.join(root, 'src/articles');
+const articles = fs.readdirSync(articleDir).filter((f) => f.endsWith('.md')).map((f) => {
+  const fm = {};
+  for (const line of fs.readFileSync(path.join(articleDir, f), 'utf8').split(/\r?\n/).slice(1)) {
+    if (line === '---') break;
+    const m = line.match(/^(\w+):\s*"?(.*?)"?\s*$/);
+    if (m) fm[m[1]] = m[2];
+  }
+  return { slug: f.replace(/\.md$/, ''), ...fm };
+}).sort((a, b) => Number(a.order) - Number(b.order));
+const articleCards = () => articles.map((a) => {
+  const href = `/professional-experience/${a.slug}/`;
+  const card = `<a class="n-card" href="${href}"><img src="${a.image}" alt="" loading="lazy" decoding="async" style="object-position:${a.imagePos || '50% 50%'}" /><span class="n-card-title">${esc(a.heading)}</span></a>`;
+  const body = `<h3 class="n-h2">${esc(a.heading)}</h3><p class="n-text">${esc(a.summary)}</p><p class="n-text n-readmore"><a class="n-logolink" href="${href}">Read the full article</a></p>`;
+  return `<div class="n-project">${card}<div class="n-project-body">${body}</div></div>`;
+}).join("");
+
 // The introduction text is written by Sanjana (edited in a Claude doc, 2026-12-01), not taken from Notion.
 const INTRO_HTML =
   '<blockquote class="n-quote"><div>Hi! I am a <span class="tc-red">Physics Ph.D. from Johns Hopkins University</span>, interested in developing research programs. I am currently at <a href="https://diraclabs.com" rel="noopener">Dirac Labs</a> as the Grants and Research Programs Lead. ' +
@@ -323,7 +341,11 @@ const INTRO_HTML =
   'Definitely <a href="/get-in-touch/">reach out to me</a> if anything on this website makes you curious for a chat.</p>';
 const introRe = /(<div class="n-col" style="--r:0\.75">)[\s\S]*?(<\/div><\/div><div class="n-cols" style="--n:3">)/;
 if (!introRe.test(homeHtml)) throw new Error('intro replacement did not apply');
-write('index', homeHtml.replace(introRe, (_, a, b) => a + INTRO_HTML + b));
+let homeOut = homeHtml.replace(introRe, (_, a, b) => a + INTRO_HTML + b);
+const eduAt = homeOut.indexOf('<h2 id="education"');
+if (eduAt < 0) throw new Error('Education heading not found on home page');
+homeOut = homeOut.slice(0, eduAt) + '<h2 id="articles" class="n-h1">Articles</h2>' + articleCards() + homeOut.slice(eduAt);
+write('index', homeOut);
 meta.push({
   ...home.meta,
   description: 'Sanjana Sekhar is a physicist (Ph.D., Johns Hopkins and CERN) working in grants, research development and research program management, with a background in quantum sensing, particle physics and machine learning.',
@@ -459,24 +481,9 @@ meta.push({
 });
 
 // Professional Experience: a role line and one clickable card per article (src/articles/*.md, served at /professional-experience/<slug>/).
-const articleDir = path.join(root, 'src/articles');
-const articles = fs.readdirSync(articleDir).filter((f) => f.endsWith('.md')).map((f) => {
-  const fm = {};
-  for (const line of fs.readFileSync(path.join(articleDir, f), 'utf8').split(/\r?\n/).slice(1)) {
-    if (line === '---') break;
-    const m = line.match(/^(\w+):\s*"?(.*?)"?\s*$/);
-    if (m) fm[m[1]] = m[2];
-  }
-  return { slug: f.replace(/\.md$/, ''), ...fm };
-}).sort((a, b) => Number(a.order) - Number(b.order));
 let peHtml = '<p class="n-text">I am the Grants and Research Programs Lead at <a href="https://diraclabs.com" rel="noopener">Dirac Labs</a> since March 2026.</p>';
 peHtml += '<h2 id="articles" class="n-h1">Articles</h2>';
-for (const a of articles) {
-  const href = `/professional-experience/${a.slug}/`;
-  const card = `<a class="n-card" href="${href}"><img src="${a.image}" alt="" loading="lazy" decoding="async" style="object-position:${a.imagePos || '50% 50%'}" /><span class="n-card-title">${esc(a.heading)}</span></a>`;
-  const body = `<h3 class="n-h2">${esc(a.heading)}</h3><p class="n-text">${esc(a.summary)}</p><p class="n-text n-readmore"><a class="n-logolink" href="${href}">Read the full article</a></p>`;
-  peHtml += `<div class="n-project">${card}<div class="n-project-body">${body}</div></div>`;
-}
+peHtml += articleCards();
 write('professional-experience', peHtml);
 meta.push({
   slug: 'professional-experience', id: 'composed', title: 'Professional Experience', icon: null, cover: home.meta.cover, coverY: home.meta.coverY,
