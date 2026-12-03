@@ -143,6 +143,7 @@ li.has-menu:hover > .n-menu, li.has-menu:focus-within > .n-menu { display: block
 .n-fig { float: right; clear: both; width: 36%; margin: 6px 0 14px 28px; }
 .n-article .n-fig:nth-of-type(even) { float: left; clear: both; margin: 6px 28px 14px 0; } /* images alternate right, left, right... and text wraps continuously around them */
 .n-fig-doc { width: 25%; }
+.n-article .n-fig.n-fig-wide { float: none; clear: both; width: 100%; margin: 18px 0 22px; }
 .n-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--n-border); border-radius: 4px; }
 .n-fig figcaption { margin-top: 6px; font-size: 12.5px; line-height: 18px; color: var(--n-sec); }
 @media (max-width: 700px) { .n-fig, .n-article .n-fig:nth-of-type(even) { float: none; width: 100%; margin: 12px 0; } }
