@@ -332,6 +332,15 @@ const articleCards = () => articles.map((a) => {
   return `<div class="n-project">${card}<div class="n-project-body">${body}</div></div>`;
 }).join("");
 
+// Home page: one image block per write-up across all tabs (title only, no description).
+const homeBlocks = () => {
+  const blocks = [
+    ...articles.map((a) => ({ href: `/professional-experience/${a.slug}/`, title: a.heading, img: a.image, pos: a.imagePos || "50% 50%" })),
+    ...["leptoquarks", "pixel-cnn", "anomaly-detection"].map((s) => ({ href: urlFor(s), title: ctx[s].meta.title, img: ctx[s].meta.cover, pos: `50% ${ctx[s].meta.coverY}%` })),
+    ...[["cms-roles", "Roles in the CMS Collaboration"], ["teaching", "Teaching at JHU"]].map(([s, title]) => ({ href: urlFor(s), title, img: ctx[s].meta.cover, pos: `50% ${ctx[s].meta.coverY}%` })),
+  ];
+  return `<div class="n-card-grid">${blocks.map((b) => `<a class="n-card" href="${b.href}"><img src="${b.img}" alt="" loading="lazy" decoding="async" style="object-position:${b.pos}" /><span class="n-card-title">${esc(b.title)}</span></a>`).join("")}</div>`;
+};
 // The introduction text is written by Sanjana (edited in a Claude doc, 2026-12-01), not taken from Notion.
 const INTRO_HTML =
   '<blockquote class="n-quote"><div>Hi! I am a <span class="tc-red">Physics Ph.D. from Johns Hopkins University</span>, interested in developing research programs. I am currently at <a href="https://diraclabs.com" rel="noopener">Dirac Labs</a> as the Grants and Research Programs Lead. ' +
@@ -344,7 +353,7 @@ if (!introRe.test(homeHtml)) throw new Error('intro replacement did not apply');
 let homeOut = homeHtml.replace(introRe, (_, a, b) => a + INTRO_HTML + b);
 const eduAt = homeOut.indexOf('<h2 id="education"');
 if (eduAt < 0) throw new Error('Education heading not found on home page');
-homeOut = homeOut.slice(0, eduAt) + '<h2 id="articles" class="n-h1">Articles</h2>' + articleCards() + homeOut.slice(eduAt);
+homeOut = homeOut.slice(0, eduAt) + '<h2 id="articles" class="n-h1">Articles</h2>' + homeBlocks() + homeOut.slice(eduAt);
 write('index', homeOut);
 meta.push({
   ...home.meta,

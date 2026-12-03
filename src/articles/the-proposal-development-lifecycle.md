@@ -24,6 +24,12 @@ Once we commit to writing a grant together, my job becomes project management. P
 
 ## The writing process
 
+<figure class="n-fig"><a href="/images/articles/wireframe-bid-anatomy.svg" target="_blank" rel="noopener"><img src="/images/articles/wireframe-bid-anatomy.svg" alt="Diagram of the five steps in building a bid in order: budget, project plan, risks and mitigation, remaining sections, and diagrams and appendices" width="520" height="644" loading="lazy" /></a><figcaption>The order I build a bid in.</figcaption></figure>
+
+<figure class="n-fig"><a href="/images/articles/wireframe-gantt.svg" target="_blank" rel="noopener"><img src="/images/articles/wireframe-gantt.svg" alt="Placeholder Gantt chart with three work packages, sub-tasks across eight quarters, milestones and a dependency" width="744" height="410" loading="lazy" /></a><figcaption>A project plan as a Gantt chart (placeholder data).</figcaption></figure>
+
+<figure class="n-fig"><a href="/images/articles/wireframe-risk-matrix.svg" target="_blank" rel="noopener"><img src="/images/articles/wireframe-risk-matrix.svg" alt="Placeholder five-by-five risk matrix of probability against impact, with four risks each shown before and after mitigation" width="560" height="570" loading="lazy" /></a><figcaption>A risk matrix: each risk before and after mitigation (placeholder data).</figcaption></figure>
+
 Over the 10+ proposals I have written so far for US and UK federal agencies, national labs and civic funders (from project pitches and outlines, to white papers and large technical proposals), I have streamlined my order of operations.
 
 - I build the project budget first. When leading bid writing in multi-partner proposals, we work either within the requirements set down by the funder (like for STTRs) or based on what kind of work each partner must accomplish. Building the budget requires a detailed accounting of labour, materials, capital equipment, indirect costs, travel costs and more. Each line item is backed up via online documentation, vendor quotes, or past work conducted by the team. Usually, the labour category is the most flexible, as building quantum sensing hardware is expensive and requires multiple pieces of equipment.
