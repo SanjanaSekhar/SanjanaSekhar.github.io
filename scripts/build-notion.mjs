@@ -232,6 +232,9 @@ async function loadPage(pageId, slug) {
 // ---------- compose the site's tabs ----------
 const ctx = {};
 for (const [id, slug] of Object.entries(PAGES)) ctx[slug] = await loadPage(id, slug);
+// The leptoquark page uses the CMS analysis plot (CMS-PAS-EXO-22-013, Fig. 10) as its cover and card image.
+ctx['leptoquarks'].meta.cover = '/images/leptoquarks/cms-pas-exo-22-013-fig10.png';
+ctx['leptoquarks'].meta.coverY = 56;
 
 const write = (slug, html) => fs.writeFileSync(path.join(outHtml, slug + '.html'), html);
 const meta = [];
